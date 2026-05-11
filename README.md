@@ -4,8 +4,11 @@
 [![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Bootstrap](https://img.shields.io/badge/Bootstrap-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+[![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://lungcare-two.vercel.app/)
 
 **LungCare** is an industry-leading, patient-centric SaaS platform designed to revolutionize pulmonary health management and smoking cessation. By integrating data-driven tracking, clinical-grade visualizations, and a robust administrative infrastructure, LungCare provides a comprehensive ecosystem for patients and healthcare providers to combat lung disease.
+
+### 🌐 [Live Application: lungcare-two.vercel.app](https://lungcare-two.vercel.app/)
 
 ---
 
