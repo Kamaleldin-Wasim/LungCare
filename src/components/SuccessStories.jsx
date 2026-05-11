@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Quote, Award, Clock } from 'lucide-react';
+import { Quote, Award, Clock, Heart } from 'lucide-react';
+import theme from '../theme';
 
 const SuccessStories = () => {
     const [allStories] = useState(() => {
@@ -26,73 +27,95 @@ const SuccessStories = () => {
     });
 
     return (
-        <section className="py-5 bg-white" id="success-stories">
-            <div className="container py-lg-4 text-center">
-                <div className="mb-5">
-                    <span className="badge bg-success-soft text-success px-3 py-2 rounded-pill mb-3 fw-bold" style={{ backgroundColor: '#e8f5e9' }}>
-                        Inspiration
-                    </span>
-                    <h2 className="fw-bold text-dark display-6">Real Success Stories</h2>
-                    <p className="text-muted mx-auto" style={{ maxWidth: '600px' }}>
-                        Hear from our community members who have successfully transformed their lives and prioritized their lung health.
-                    </p>
+        <section style={{ padding: '100px 0', background: theme.colors.background }} id="stories">
+            <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 1.5rem' }}>
+                <div style={{ textAlign: 'center', marginBottom: '5rem' }}>
+                    <div style={{ 
+                        display: 'inline-flex', 
+                        alignItems: 'center', 
+                        gap: '0.5rem', 
+                        background: theme.colors.secondaryLight, 
+                        color: theme.colors.secondary, 
+                        padding: '0.5rem 1rem', 
+                        borderRadius: theme.radii.full, 
+                        fontSize: theme.typography.sizes.xs,
+                        fontWeight: theme.typography.weights.bold,
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.05em',
+                        marginBottom: '1rem'
+                    }}>
+                        <Heart size={16} fill="currentColor" /> Community Impact
+                    </div>
+                    <h2 style={{ fontSize: '2.5rem', fontWeight: theme.typography.weights.extrabold, color: theme.colors.text, marginBottom: '1rem' }}>Success Stories</h2>
+                    <p style={{ color: theme.colors.textSecondary, maxWidth: '600px', margin: '0 auto' }}>Join thousands of others who have transformed their lives through professional support and dedication.</p>
                 </div>
 
                 <div className="row g-4">
                     {allStories.map((story, i) => (
-                        <div key={i} className="col-lg-4 col-md-6 text-start">
-                            <div className="card border-0 shadow-sm p-4 h-100 position-relative transition-all story-card" 
-                                style={{ 
-                                    borderRadius: '20px', 
-                                    backgroundColor: '#fcfcfc',
-                                    borderBottom: '4px solid #198754' 
-                                }}>
-
-                                <div className="position-absolute top-0 end-0 m-4 opacity-10">
-                                    <Quote size={40} />
-                                </div>
-
-                                <div className="d-flex align-items-center gap-2 mb-3">
-                                    <div className="bg-success rounded-circle d-flex align-items-center justify-content-center text-white shadow-sm" style={{ width: '40px', height: '40px' }}>
-                                        <Award size={20} />
+                        <div key={i} className="col-lg-4">
+                            <div style={{
+                                background: theme.colors.surface,
+                                padding: '2.5rem',
+                                borderRadius: theme.radii['2xl'],
+                                boxShadow: theme.shadows. premium,
+                                height: '100%',
+                                position: 'relative',
+                                border: `1px solid ${theme.colors.border}30`,
+                                transition: theme.transitions.default
+                            }} className="story-card">
+                                <Quote 
+                                    size={48} 
+                                    style={{ 
+                                        position: 'absolute', 
+                                        top: '2rem', 
+                                        right: '2rem', 
+                                        color: theme.colors.primary, 
+                                        opacity: 0.1 
+                                    }} 
+                                />
+                                
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem' }}>
+                                    <div style={{
+                                        width: '48px',
+                                        height: '48px',
+                                        background: theme.colors.secondaryLight,
+                                        color: theme.colors.secondary,
+                                        borderRadius: theme.radii.lg,
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center'
+                                    }}>
+                                        <Award size={24} />
                                     </div>
-                                    <span className="text-success small fw-bold d-flex align-items-center gap-1">
-                                        <Clock size={14} /> {story.time}
-                                    </span>
+                                    <div>
+                                        <h4 style={{ fontSize: '1.1rem', fontWeight: theme.typography.weights.bold, margin: 0 }}>{story.name}</h4>
+                                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: theme.colors.secondary, fontSize: '0.8rem', fontWeight: 'bold', marginTop: '2px' }}>
+                                            <Clock size={12} /> {story.time}
+                                        </div>
+                                    </div>
                                 </div>
 
-                                <div className="card-body p-0">
-                                    <h6 className="fw-bold mb-2 fs-5 text-dark">{story.name}</h6>
-                                    <p className="text-muted mb-0 lh-base" style={{ fontStyle: 'italic', fontSize: '0.95rem' }}>
-                                        "{story.story}"
-                                    </p>
-                                </div>
-
-                                <div className="mt-3 d-flex gap-1">
-                                    <div className="bg-success rounded-circle opacity-25" style={{width: '6px', height: '6px'}}></div>
-                                    <div className="bg-success rounded-circle opacity-25" style={{width: '6px', height: '6px'}}></div>
-                                    <div className="bg-success rounded-circle opacity-25" style={{width: '6px', height: '6px'}}></div>
-                                </div>
+                                <p style={{ 
+                                    color: theme.colors.textSecondary, 
+                                    lineHeight: 1.7, 
+                                    fontStyle: 'italic',
+                                    fontSize: theme.typography.sizes.base,
+                                    margin: 0
+                                }}>
+                                    "{story.story}"
+                                </p>
                             </div>
                         </div>
                     ))}
-
-                    {allStories.length === 0 && (
-                        <div className="col-12 py-5">
-                            <p className="text-muted fs-5">Be the first one to share a success story and inspire others!</p>
-                        </div>
-                    )}
                 </div>
             </div>
 
-            <style dangerouslySetInnerHTML={{ __html: `
-                .story-card { transition: all 0.3s ease-in-out; }
-                .story-card:hover { 
-                    transform: translateY(-10px); 
-                    box-shadow: 0 1rem 3rem rgba(0,0,0,0.08) !important;
-                    background-color: #ffffff !important;
+            <style>{`
+                .story-card:hover {
+                    transform: translateY(-8px);
+                    border-color: ${theme.colors.secondary}50 !important;
                 }
-            ` }} />
+            `}</style>
         </section>
     );
 };

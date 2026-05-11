@@ -1,8 +1,11 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { CheckCircle, XCircle, UserCircle2, MessageSquareQuote, Inbox, RefreshCw } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { CheckCircle, XCircle, UserCircle2, MessageSquareQuote, Inbox, RefreshCw, Clock, ShieldCheck, ArrowLeft } from 'lucide-react';
 import Swal from 'sweetalert2';
+import theme from '../../theme';
 
 const StoriesManagement = () => {
+    const navigate = useNavigate();
     const loadPending = useCallback(() => {
         const savedPending = JSON.parse(localStorage.getItem('pending_stories') || '[]');
         return savedPending;
@@ -22,13 +25,14 @@ const StoriesManagement = () => {
         const isAccept = action === 'accept';
 
         Swal.fire({
-            title: 'Review Decision',
-            text: `Are you sure you want to ${action} this story?`,
+            title: 'Moderation Action',
+            text: `Are you sure you want to ${action} this community story?`,
             icon: 'question',
             showCancelButton: true,
-            confirmButtonColor: isAccept ? '#4A90E2' : '#d33',
-            cancelButtonColor: '#6c757d',
-            confirmButtonText: `Yes, ${action} it!`
+            confirmButtonColor: isAccept ? theme.colors.success : theme.colors.error,
+            cancelButtonColor: theme.colors.muted,
+            confirmButtonText: `Yes, ${action}`,
+            customClass: { popup: 'swal-custom-popup' }
         }).then((result) => {
             if (result.isConfirmed) {
                 const storyToProcess = pendingStories.find(s => s.id === id);
@@ -48,79 +52,210 @@ const StoriesManagement = () => {
                 setPendingStories(updatedPending);
 
                 Swal.fire({
-                    title: isAccept ? 'Published!' : 'Rejected',
+                    title: isAccept ? 'Story Published' : 'Story Rejected',
                     icon: 'success',
-                    timer: 1000,
-                    showConfirmButton: false
+                    timer: 1500,
+                    showConfirmButton: false,
+                    customClass: { popup: 'swal-custom-popup' }
                 });
             }
         });
     };
 
     return (
-        <div className="container-fluid px-2 px-md-4" style={{ marginTop: '110px', paddingBottom: '60px' }}>
-            
-            {/* Header Section: Responsive Flex */}
-            <div className="bg-white p-3 p-md-4 rounded-4 shadow-sm mb-4 mb-md-5 border d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3">
-                <div className="text-center text-sm-start">
-                    <h1 className="fw-bold h3 mb-1 text-dark">Stories Moderation</h1>
-                    <p className="text-muted mb-0 fst-italic">Review and approve success stories</p>
-                </div>
-                <div className="d-flex gap-2 gap-md-3 align-items-center">
-                    <button onClick={() => setPendingStories(loadPending())} className="btn btn-light btn-sm rounded-circle p-2 border">
-                        <RefreshCw size={20} className="text-primary" />
-                    </button>
-                    <div className="bg-primary-subtle text-primary px-3 px-md-4 py-2 rounded-pill fw-bold border border-primary-subtle shadow-sm">
-                        {pendingStories.length} Requests
+        <div style={{ background: theme.colors.background, minHeight: '100vh', padding: '120px 2rem 80px' }}>
+            <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
+                
+                <button 
+                    onClick={() => navigate('/admin')}
+                    style={{
+                        background: 'none',
+                        border: 'none',
+                        color: theme.colors.muted,
+                        cursor: 'pointer',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '0.5rem',
+                        marginBottom: '2rem',
+                        fontSize: theme.typography.sizes.sm,
+                        fontWeight: theme.typography.weights.semibold,
+                        transition: theme.transitions.default
+                    }}
+                    onMouseOver={e => e.currentTarget.style.color = theme.colors.primary}
+                    onMouseOut={e => e.currentTarget.style.color = theme.colors.muted}
+                >
+                    <ArrowLeft size={16} /> Back to Admin Home
+                </button>
+                <div style={{ 
+                    marginBottom: '3rem',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'flex-end',
+                    flexWrap: 'wrap',
+                    gap: '2rem'
+                }}>
+                    <div>
+                        <h1 style={{ fontSize: '2.5rem', fontWeight: theme.typography.weights.extrabold, color: theme.colors.text, margin: 0 }}>Content Moderation</h1>
+                        <p style={{ color: theme.colors.textSecondary, marginTop: '0.5rem', fontSize: '1.1rem' }}>Review and approve community success stories for global publication.</p>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                        <button 
+                            onClick={() => setPendingStories(loadPending())} 
+                            style={{ 
+                                background: theme.colors.surface, 
+                                border: `1px solid ${theme.colors.border}`,
+                                borderRadius: theme.radii.lg,
+                                width: '48px',
+                                height: '48px',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyCenter: 'center',
+                                cursor: 'pointer',
+                                color: theme.colors.primary,
+                                transition: theme.transitions.default,
+                                boxShadow: theme.shadows.sm
+                            }}
+                            className="refresh-btn"
+                        >
+                            <RefreshCw size={20} style={{ margin: 'auto' }} />
+                        </button>
+                        <div style={{ 
+                            background: theme.colors.primaryLight, 
+                            color: theme.colors.primary, 
+                            padding: '0.75rem 1.5rem', 
+                            borderRadius: theme.radii.lg, 
+                            fontWeight: 'bold',
+                            fontSize: '0.9rem',
+                            border: `1px solid ${theme.colors.primary}20`
+                        }}>
+                            {pendingStories.length} Pending Requests
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div className="row g-3 g-md-4">
-                {pendingStories.length > 0 ? (
-                    pendingStories.map((story) => (
-                        <div className="col-12 col-md-6 col-xl-4" key={story.id}>
-                            <div className="card h-100 border-0 shadow-sm rounded-4 overflow-hidden animate__animated animate__fadeIn">
-                                <div className="card-body p-3 p-md-4 d-flex flex-column">
-                                    <div className="d-flex align-items-center mb-3 mb-md-4 pb-2 border-bottom border-light">
-                                        <div className="bg-primary bg-opacity-10 p-2 rounded-circle me-3">
-                                            <UserCircle2 className="text-primary" size={32} />
+                <div className="row g-4">
+                    {pendingStories.length > 0 ? (
+                        pendingStories.map((story) => (
+                            <div className="col-md-6 col-xl-4" key={story.id}>
+                                <div style={{ 
+                                    background: theme.colors.surface, 
+                                    borderRadius: theme.radii['2xl'], 
+                                    boxShadow: theme.shadows.premium,
+                                    padding: '2.5rem',
+                                    height: '100%',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    border: `1px solid ${theme.colors.border}50`,
+                                    transition: theme.transitions.default,
+                                    position: 'relative'
+                                }} className="story-card">
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem', borderBottom: `1px solid ${theme.colors.border}30`, paddingBottom: '1.5rem' }}>
+                                        <div style={{ width: '50px', height: '50px', background: theme.colors.secondaryLight, color: theme.colors.secondary, borderRadius: theme.radii.lg, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                                            <UserCircle2 size={28} />
                                         </div>
-                                        <div className="overflow-hidden">
-                                            <h5 className="fw-bold mb-0 text-dark text-truncate">{story.author}</h5>
-                                            <small className="text-muted">{story.time}</small>
+                                        <div>
+                                            <h5 style={{ fontWeight: theme.typography.weights.bold, margin: 0, color: theme.colors.text }}>{story.author}</h5>
+                                            <div style={{ fontSize: '0.8rem', color: theme.colors.textSecondary, display: 'flex', alignItems: 'center', gap: '4px', marginTop: '4px', fontWeight: 'bold' }}>
+                                                <Clock size={12} /> {story.time}
+                                            </div>
                                         </div>
                                     </div>
                                     
-                                    <div className="position-relative mb-4 flex-grow-1">
-                                        <MessageSquareQuote className="text-primary position-absolute opacity-25" size={24} style={{ top: '-5px', left: '-5px' }} />
-                                        <p className="card-text text-secondary mt-2" style={{ lineHeight: '1.6', paddingLeft: '10px', fontSize: '1.05rem' }}>
-                                            {story.content}
+                                    <div style={{ position: 'relative', flexGrow: 1, marginBottom: '2.5rem' }}>
+                                        <MessageSquareQuote style={{ color: theme.colors.primary, opacity: 0.1, position: 'absolute', top: '-10px', left: '-10px' }} size={48} />
+                                        <p style={{ 
+                                            color: theme.colors.textSecondary, 
+                                            lineHeight: '1.8', 
+                                            fontSize: '1rem', 
+                                            margin: 0, 
+                                            position: 'relative', 
+                                            zIndex: 1,
+                                            fontStyle: 'italic'
+                                        }}>
+                                            "{story.content}"
                                         </p>
                                     </div>
 
-                                    <div className="mt-auto pt-3 border-top d-flex flex-row gap-2">
-                                        <button className="btn btn-primary flex-grow-1 py-2 fw-bold rounded-3 d-flex align-items-center justify-content-center gap-2 shadow-sm"
-                                            onClick={() => handleAction(story.id, 'accept')}>
-                                            <CheckCircle size={18} /> <span className="d-none d-sm-inline">Accept</span><span className="d-inline d-sm-none">OK</span>
+                                    <div style={{ display: 'flex', gap: '1rem', paddingTop: '1.5rem', borderTop: `1px solid ${theme.colors.border}30` }}>
+                                        <button 
+                                            onClick={() => handleAction(story.id, 'accept')}
+                                            style={{ 
+                                                flex: 2, 
+                                                background: theme.colors.primary, 
+                                                color: '#fff', 
+                                                border: 'none', 
+                                                padding: '0.875rem', 
+                                                borderRadius: theme.radii.lg, 
+                                                fontWeight: 'bold', 
+                                                display: 'flex', 
+                                                alignItems: 'center', 
+                                                justifyContent: 'center', 
+                                                gap: '0.5rem',
+                                                cursor: 'pointer',
+                                                boxShadow: theme.shadows.premium,
+                                                transition: theme.transitions.default
+                                            }}
+                                        >
+                                            <CheckCircle size={18} /> Approve
                                         </button>
-                                        <button className="btn btn-outline-danger flex-grow-1 py-2 fw-bold rounded-3 d-flex align-items-center justify-content-center gap-2"
-                                            onClick={() => handleAction(story.id, 'reject')}>
-                                            <XCircle size={18} /> <span className="d-none d-sm-inline">Reject</span><span className="d-inline d-sm-none">No</span>
+                                        <button 
+                                            onClick={() => handleAction(story.id, 'reject')}
+                                            style={{ 
+                                                flex: 1, 
+                                                background: theme.colors.background, 
+                                                color: theme.colors.error, 
+                                                border: `1px solid ${theme.colors.error}30`, 
+                                                padding: '0.875rem', 
+                                                borderRadius: theme.radii.lg, 
+                                                fontWeight: 'bold', 
+                                                display: 'flex', 
+                                                alignItems: 'center', 
+                                                justifyContent: 'center', 
+                                                gap: '0.5rem',
+                                                cursor: 'pointer',
+                                                transition: theme.transitions.default
+                                            }}
+                                        >
+                                            <XCircle size={18} /> Reject
                                         </button>
                                     </div>
                                 </div>
                             </div>
+                        ))
+                    ) : (
+                        <div className="col-12">
+                            <div style={{ 
+                                textAlign: 'center', 
+                                padding: '100px 2rem', 
+                                background: theme.colors.surface, 
+                                borderRadius: theme.radii['2xl'],
+                                border: `2px dashed ${theme.colors.border}`,
+                                color: theme.colors.textSecondary,
+                                boxShadow: theme.shadows. premium
+                            }}>
+                                <Inbox size={64} style={{ opacity: 0.1, marginBottom: '1.5rem' }} />
+                                <h3 style={{ fontWeight: theme.typography.weights.extrabold, color: theme.colors.text }}>Inbox Clear</h3>
+                                <p style={{ fontSize: '1.1rem' }}>There are no pending stories to review at the moment. All systems optimal.</p>
+                            </div>
                         </div>
-                    ))
-                ) : (
-                    <div className="col-12 text-center py-5 mt-4 bg-white rounded-4 border shadow-sm mx-auto" style={{ maxWidth: '600px' }}>
-                        <Inbox size={60} className="text-muted opacity-25 mb-3" />
-                        <h3 className="fw-bold text-dark">Queue Clear!</h3>
-                        <p className="text-muted px-3">Great job! There are no pending stories to review at the moment.</p>
-                    </div>
-                )}
+                    )}
+                </div>
             </div>
+
+            <style>{`
+                .story-card:hover {
+                    transform: translateY(-8px);
+                    border-color: ${theme.colors.primary}30 !important;
+                }
+                .refresh-btn:hover {
+                    transform: rotate(180deg);
+                    background: ${theme.colors.background} !important;
+                }
+                .swal-custom-popup {
+                    border-radius: ${theme.radii['2xl']} !important;
+                    font-family: ${theme.typography.fontFamily} !important;
+                }
+            `}</style>
         </div>
     );
 };

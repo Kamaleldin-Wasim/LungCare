@@ -1,35 +1,33 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Users, FileText, UserCheck, Stethoscope, Edit, Trash2, Check, Plus } from 'lucide-react';
+import { Users, FileText, UserCheck, Stethoscope, Edit, Trash2, Check, Plus, Calendar, MapPin, User, ArrowUpRight, Clock, ShieldCheck } from 'lucide-react';
 import Swal from 'sweetalert2';
+import theme from '../../theme';
+import StatCard from '../../components/dashboard/StatCard';
 
 const AdminHome = () => {
     const navigate = useNavigate();
 
     const stats = [
-        { label: "Stories Submitted", value: "1,230", icon: <FileText size={30} />, bgImage: "/9561933fd3-f44869d8a25f6486a08d.png" },
-        { label: "Total Users", value: "12,450", icon: <Users size={30} />, bgImage: "/markus-frieauff-IJ0KiXl4uys-unsplash.jpg" },
-        { label: "Active Doctors", value: "382", icon: <UserCheck size={30} />, bgImage: "/5f7513f74b-98a2e89afc9131c54db7.png" },
-        { label: "Hospitals & Labs", value: "214", icon: <Stethoscope size={30} />, bgImage: "/david-trinks-U9IriDpTcg4-unsplash.jpg" }
+        { label: "Community Stories", value: "1,230", icon: <FileText size={24} color={theme.colors.primary} />, path: "/admin/stories" },
+        { label: "Registered Patients", value: "12,450", icon: <Users size={24} color={theme.colors.secondary} />, path: "#" },
+        { label: "Verified Doctors", value: "382", icon: <UserCheck size={24} color={theme.colors.accent} />, path: "/admin/doctors" },
+        { label: "Medical Centers", value: "214", icon: <Stethoscope size={24} color={theme.colors.primary} />, path: "/admin/hospitals" }
     ];
 
     const [seminars, setSeminars] = useState(() => {
         const saved = localStorage.getItem('global_seminars');
         return saved ? JSON.parse(saved) : [
-            { id: 1, name: "Smoking Awareness", time: "Oct 25 – 7:00 PM", location: "Hilton Grand Nile Tower", speaker: "Gruen Von Behrens" }
+            { id: 1, name: "Respiratory Health Summit", time: "Oct 25 – 7:00 PM", location: "Global Medical Hub", speaker: "Dr. Elena Vance" }
         ];
     });
 
     const [newSeminar, setNewSeminar] = useState({ name: '', time: '', location: '', speaker: '' });
     const [editingId, setEditingId] = useState(null);
 
-    const saveToLocalStorage = (updatedList) => {
-        localStorage.setItem('global_seminars', JSON.stringify(updatedList));
-    };
-
     const handleSaveSeminar = () => {
         if (!newSeminar.name || !newSeminar.time) {
-            Swal.fire('Error', 'Please fill the Name and Time', 'error');
+            Swal.fire('Validation Error', 'Seminar Name and Scheduled Time are required.', 'error');
             return;
         }
 
@@ -37,22 +35,34 @@ const AdminHome = () => {
         if (editingId) {
             updatedSeminars = seminars.map(s => s.id === editingId ? { ...newSeminar, id: editingId } : s);
             setEditingId(null);
-            Swal.fire('Updated', 'Seminar updated successfully', 'success');
+            Swal.fire({ title: 'Success', text: 'Seminar updated successfully.', icon: 'success', confirmButtonColor: theme.colors.primary });
         } else {
             updatedSeminars = [...seminars, { ...newSeminar, id: Date.now() }];
-            Swal.fire('Added', 'New seminar added', 'success');
+            Swal.fire({ title: 'Success', text: 'New seminar scheduled.', icon: 'success', confirmButtonColor: theme.colors.primary });
         }
 
         setSeminars(updatedSeminars);
-        saveToLocalStorage(updatedSeminars);
+        localStorage.setItem('global_seminars', JSON.stringify(updatedSeminars));
         setNewSeminar({ name: '', time: '', location: '', speaker: '' });
     };
 
-    // دالة الحذف المعدلة
     const handleDelete = (id) => {
-        const filtered = seminars.filter(item => item.id !== id);
-        setSeminars(filtered);
-        saveToLocalStorage(filtered);
+        Swal.fire({
+            title: 'Delete Seminar?',
+            text: "This action cannot be undone. All registrations will be canceled.",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: theme.colors.error,
+            cancelButtonColor: theme.colors.muted,
+            confirmButtonText: 'Yes, delete'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                const filtered = seminars.filter(item => item.id !== id);
+                setSeminars(filtered);
+                localStorage.setItem('global_seminars', JSON.stringify(filtered));
+                Swal.fire('Deleted!', 'Seminar has been removed.', 'success');
+            }
+        });
     };
 
     const startEdit = (seminar) => {
@@ -60,120 +70,185 @@ const AdminHome = () => {
         setNewSeminar({ name: seminar.name, time: seminar.time, location: seminar.location, speaker: seminar.speaker });
     };
 
+    const cardStyle = {
+        background: theme.colors.surface,
+        borderRadius: theme.radii.xl,
+        padding: '2rem',
+        boxShadow: theme.shadows.premium,
+        border: `1px solid ${theme.colors.border}50`
+    };
+
     return (
-        <div className="admin-dashboard bg-white" style={{ marginTop: '0', paddingTop: '0' }}>
-            <div className="position-relative overflow-hidden"
-                style={{
-                    minHeight: '450px',
-                    paddingTop: '120px',
-                    paddingBottom: '80px',
-                    backgroundImage: 'url("/markus-frieauff-IJ0KiXl4uys-unsplash.jpg")',
-                    backgroundSize: 'cover',
-                    backgroundPosition: 'center',
-                    backgroundAttachment: 'fixed',
-                    backgroundRepeat: 'no-repeat'
-                }}>
-                <div className="position-absolute top-0 start-0 w-100 h-100"
-                    style={{ zIndex: 1, background: 'linear-gradient(90deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.1) 100%)' }}>
+        <div style={{ background: theme.colors.background, minHeight: '100vh', padding: '120px 0 80px' }}>
+            <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '0 2rem' }}>
+                
+                {/* Dashboard Header */}
+                <div style={{ marginBottom: '3rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+                    <div>
+                        <h1 style={{ fontSize: '2.5rem', fontWeight: theme.typography.weights.extrabold, color: theme.colors.text, margin: 0 }}>Infrastructure Overview</h1>
+                        <p style={{ color: theme.colors.textSecondary, marginTop: '0.5rem', fontSize: '1.1rem' }}>Global monitoring and management of LungCare health assets.</p>
+                    </div>
+                    <div style={{ display: 'flex', gap: '1rem' }}>
+                        <div style={{ 
+                            padding: '0.75rem 1.25rem', 
+                            background: theme.colors.primaryLight, 
+                            color: theme.colors.primary,
+                            borderRadius: theme.radii.lg,
+                            fontWeight: theme.typography.weights.bold,
+                            fontSize: theme.typography.sizes.sm,
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '0.5rem'
+                        }}>
+                            <ShieldCheck size={18} /> System Status: Optimal
+                        </div>
+                    </div>
                 </div>
-                <div className="container position-relative" style={{ zIndex: 2 }}>
-                    <div className="row align-items-center">
-                        <div className="col-md-7 text-white">
-                            <h1 className="display-4 fw-bold text-warning" style={{ textShadow: '2px 2px 4px rgba(0,0,0,0.5)' }}>Welcome back, Admin</h1>
-                            <p className="lead fs-4 mt-3 fw-medium">Manage your health platform's data and community from one place.</p>
-                            <button className="btn btn-warning btn-lg mt-3 px-5 fw-bold shadow text-dark" onClick={() => navigate('/admin/doctors')}>Doctors Management</button>
+
+                {/* Stats Grid */}
+                <div className="row g-4 mb-5">
+                    {stats.map((stat, idx) => (
+                        <div key={idx} className="col-md-6 col-lg-3">
+                            <div 
+                                onClick={() => stat.path !== '#' && navigate(stat.path)}
+                                style={{
+                                ...cardStyle,
+                                display: 'flex',
+                                flexDirection: 'column',
+                                gap: '1rem',
+                                transition: theme.transitions.default,
+                                cursor: 'pointer'
+                            }} onMouseOver={e => e.currentTarget.style.transform = 'translateY(-5px)'} onMouseOut={e => e.currentTarget.style.transform = 'translateY(0)'}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                    <div style={{ 
+                                        width: '48px', 
+                                        height: '48px', 
+                                        background: theme.colors.background, 
+                                        borderRadius: theme.radii.lg,
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        color: theme.colors.primary
+                                    }}>{stat.icon}</div>
+                                    <ArrowUpRight size={20} color={theme.colors.muted} />
+                                </div>
+                                <div>
+                                    <h4 style={{ fontSize: '2rem', fontWeight: theme.typography.weights.extrabold, margin: 0 }}>{stat.value}</h4>
+                                    <p style={{ color: theme.colors.textSecondary, fontSize: theme.typography.sizes.sm, margin: 0, fontWeight: theme.typography.weights.medium }}>{stat.label}</p>
+                                </div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+
+                <div className="row g-5">
+                    {/* Seminar Management */}
+                    <div className="col-lg-8">
+                        <div style={{ ...cardStyle, padding: '2.5rem' }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2.5rem' }}>
+                                <h3 style={{ fontSize: '1.5rem', fontWeight: theme.typography.weights.bold, margin: 0 }}>Global Events & Seminars</h3>
+                                <button 
+                                    onClick={() => { setEditingId(null); setNewSeminar({ name: '', time: '', location: '', speaker: '' }); }}
+                                    style={{ background: theme.colors.primaryLight, color: theme.colors.primary, border: 'none', padding: '0.5rem 1rem', borderRadius: theme.radii.md, fontWeight: 'bold', fontSize: '0.8rem', cursor: 'pointer' }}
+                                >
+                                    <Plus size={14} /> Schedule New
+                                </button>
+                            </div>
+
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+                                {seminars.map((s) => (
+                                    <div key={s.id} style={{
+                                        padding: '1.5rem',
+                                        background: theme.colors.background,
+                                        borderRadius: theme.radii.xl,
+                                        border: editingId === s.id ? `1px solid ${theme.colors.primary}` : `1px solid ${theme.colors.border}50`,
+                                        display: 'flex',
+                                        justifyContent: 'space-between',
+                                        alignItems: 'center',
+                                        flexWrap: 'wrap',
+                                        gap: '1.5rem'
+                                    }}>
+                                        <div>
+                                            <h5 style={{ fontSize: '1.1rem', fontWeight: theme.typography.weights.bold, marginBottom: '0.5rem' }}>{s.name}</h5>
+                                            <div style={{ display: 'flex', gap: '1.5rem', color: theme.colors.textSecondary, fontSize: '0.85rem' }}>
+                                                <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><Clock size={14} /> {s.time}</span>
+                                                <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><MapPin size={14} /> {s.location}</span>
+                                                <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><User size={14} /> {s.speaker}</span>
+                                            </div>
+                                        </div>
+                                        <div style={{ display: 'flex', gap: '0.75rem' }}>
+                                            <button onClick={() => startEdit(s)} style={{ background: '#fff', border: `1px solid ${theme.colors.border}`, padding: '0.5rem', borderRadius: theme.radii.md, cursor: 'pointer', color: theme.colors.primary }}>
+                                                <Edit size={16} />
+                                            </button>
+                                            <button onClick={() => handleDelete(s.id)} style={{ background: '#fff', border: `1px solid ${theme.colors.border}`, padding: '0.5rem', borderRadius: theme.radii.md, cursor: 'pointer', color: theme.colors.error }}>
+                                                <Trash2 size={16} />
+                                            </button>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Quick Form */}
+                    <div className="col-lg-4">
+                        <div style={cardStyle}>
+                            <h3 style={{ fontSize: '1.25rem', fontWeight: theme.typography.weights.bold, marginBottom: '2rem' }}>
+                                {editingId ? "Update Seminar" : "Schedule Seminar"}
+                            </h3>
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+                                <div>
+                                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 'bold', color: theme.colors.textSecondary, marginBottom: '0.5rem' }}>Seminar Title</label>
+                                    <input type="text" placeholder="e.g. Clinical Lung Research" style={{ width: '100%', padding: '0.75rem', borderRadius: theme.radii.lg, border: `1px solid ${theme.colors.border}`, background: theme.colors.background }} value={newSeminar.name} onChange={e => setNewSeminar({ ...newSeminar, name: e.target.value })} />
+                                </div>
+                                <div>
+                                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 'bold', color: theme.colors.textSecondary, marginBottom: '0.5rem' }}>Scheduled Time</label>
+                                    <input type="text" placeholder="e.g. Nov 12 – 6:00 PM" style={{ width: '100%', padding: '0.75rem', borderRadius: theme.radii.lg, border: `1px solid ${theme.colors.border}`, background: theme.colors.background }} value={newSeminar.time} onChange={e => setNewSeminar({ ...newSeminar, time: e.target.value })} />
+                                </div>
+                                <div>
+                                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 'bold', color: theme.colors.textSecondary, marginBottom: '0.5rem' }}>Medical Facility</label>
+                                    <input type="text" placeholder="e.g. St. Mary Hospital" style={{ width: '100%', padding: '0.75rem', borderRadius: theme.radii.lg, border: `1px solid ${theme.colors.border}`, background: theme.colors.background }} value={newSeminar.location} onChange={e => setNewSeminar({ ...newSeminar, location: e.target.value })} />
+                                </div>
+                                <div>
+                                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 'bold', color: theme.colors.textSecondary, marginBottom: '0.5rem' }}>Lead Speaker</label>
+                                    <input type="text" placeholder="e.g. Dr. Jane Doe" style={{ width: '100%', padding: '0.75rem', borderRadius: theme.radii.lg, border: `1px solid ${theme.colors.border}`, background: theme.colors.background }} value={newSeminar.speaker} onChange={e => setNewSeminar({ ...newSeminar, speaker: e.target.value })} />
+                                </div>
+                                
+                                <button 
+                                    onClick={handleSaveSeminar}
+                                    style={{
+                                        marginTop: '1rem',
+                                        padding: '1rem',
+                                        background: theme.colors.primary,
+                                        color: '#fff',
+                                        border: 'none',
+                                        borderRadius: theme.radii.lg,
+                                        fontWeight: 'bold',
+                                        cursor: 'pointer',
+                                        boxShadow: theme.shadows.premium
+                                    }}
+                                >
+                                    {editingId ? "Save Changes" : "Create Seminar"}
+                                </button>
+                                {editingId && (
+                                    <button 
+                                        onClick={() => { setEditingId(null); setNewSeminar({ name: '', time: '', location: '', speaker: '' }); }}
+                                        style={{ background: 'none', border: 'none', color: theme.colors.muted, fontSize: '0.8rem', cursor: 'pointer' }}
+                                    >Cancel Edit</button>
+                                )}
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div className="container py-5">
-                <div className="row mb-5 g-4 justify-content-center">
-                    {stats.map((stat, index) => (
-                        <div className="col-12 col-sm-6 col-lg-3" key={index}>
-                            <div className="card border-0 text-white text-center p-4 position-relative overflow-hidden shadow-sm rounded-4" 
-                                style={{ 
-                                    minHeight: '180px', 
-                                    width: '100%'
-                                }}>
-                                
-                                {/* Background Image Layer */}
-                                <div className="position-absolute top-0 start-0 w-100 h-100" 
-                                    style={{ background: `url(${stat.bgImage}) center/cover`, zIndex: 0 }}>
-                                </div>
-                                
-                                {/* Overlay Layer */}
-                                <div className="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-75" 
-                                    style={{ zIndex: 1 }}>
-                                </div>
-                                
-                                {/* Content Layer */}
-                                <div className="position-relative" style={{ zIndex: 2 }}>
-                                    <div className="mb-2">{stat.icon}</div>
-                                    <h2 className="fw-bold display-6 mb-0">{stat.value}</h2>
-                                    <p className="fs-5 mb-0 text-nowrap">{stat.label}</p>
-                                </div>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-
-                <h3 className="fw-bold mb-4 text-center">Quick Management Tools</h3>
-                <div className="row g-4 mb-5 text-center">
-                    {[
-                        { title: "Doctors Management", img: "https://cdn-icons-png.flaticon.com/512/2785/2785482.png", path: "/admin/doctors", desc: "Approve doctor profiles." },
-                        { title: "Hospitals & Labs", img: "https://cdn-icons-png.flaticon.com/512/822/822118.png", path: "/admin/hospitals", desc: "Maintain hospital listings." },
-                        { title: "Stories (Moderation)", img: "https://cdn-icons-png.flaticon.com/512/2593/2593491.png", path: "/admin/stories", desc: "Review success stories." }
-                    ].map((tool, i) => (
-                        <div className="col-md-4" key={i} onClick={() => navigate(tool.path)} style={{ cursor: 'pointer' }}>
-                            <div className="card h-100 border-0 shadow-sm p-4 rounded-4 hover-shadow transition-all">
-                                <img src={tool.img} alt={tool.title} className="mx-auto mb-3" width="80" />
-                                <h4 className="fw-bold text-primary">{tool.title}</h4>
-                                <p className="text-muted small mb-0">{tool.desc}</p>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-
-                {/* 4. Manage Seminars Section */}
-                <h3 className="fw-bold text-center mb-4 mt-5">Manage Seminars</h3>
-                <div className="bg-white p-4 shadow-sm rounded-4 border mx-auto" style={{ maxWidth: '900px' }}>
-                    {seminars.map((s) => (
-                        <div key={s.id} className={`p-3 mb-3 rounded-3 border-start border-4 bg-light ${editingId === s.id ? 'border-warning shadow' : 'border-primary'}`}>
-                            <div className="row align-items-center">
-                                <div className="col-md-8">
-                                    <h5 className="fw-bold mb-1">{s.name} <span className="text-muted fw-normal ms-3 fs-6">at {s.time}</span></h5>
-                                    <p className="mb-0 text-muted small"><strong>Location:</strong> {s.location} | <strong>Speaker:</strong> {s.speaker}</p>
-                                </div>
-                                <div className="col-md-4 text-end">
-                                    <button className="btn btn-outline-primary btn-sm me-2" onClick={() => startEdit(s)}>
-                                        <Edit size={14} /> Edit
-                                    </button>
-                                    <button className="btn btn-outline-danger btn-sm" onClick={() => handleDelete(s.id)}>
-                                        <Trash2 size={14} /> Delete
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    ))}
-
-                    <div className="row g-3 mt-4 pt-4 border-top">
-                        <div className="col-12"><h5 className="fw-bold text-primary">{editingId ? "Update Seminar" : "Add New Seminar"}</h5></div>
-                        <div className="col-md-6"><input type="text" className="form-control bg-light" placeholder="Name" value={newSeminar.name} onChange={e => setNewSeminar({ ...newSeminar, name: e.target.value })} /></div>
-                        <div className="col-md-6"><input type="text" className="form-control bg-light" placeholder="Time" value={newSeminar.time} onChange={e => setNewSeminar({ ...newSeminar, time: e.target.value })} /></div>
-                        <div className="col-md-6"><input type="text" className="form-control bg-light" placeholder="Location" value={newSeminar.location} onChange={e => setNewSeminar({ ...newSeminar, location: e.target.value })} /></div>
-                        <div className="col-md-6"><input type="text" className="form-control bg-light" placeholder="Speaker" value={newSeminar.speaker} onChange={e => setNewSeminar({ ...newSeminar, speaker: e.target.value })} /></div>
-                        <div className="col-12 d-flex gap-2">
-                            <button className={`btn ${editingId ? 'btn-warning' : 'btn-primary'} flex-grow-1 fw-bold py-2`} onClick={handleSaveSeminar}>
-                                {editingId ? <><Check size={18} /> Update</> : <><Plus size={18} /> Done</>}
-                            </button>
-                            {editingId && (
-                                <button className="btn btn-secondary px-4" onClick={() => { setEditingId(null); setNewSeminar({ name: '', time: '', location: '', speaker: '' }) }}>Cancel</button>
-                            )}
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <style>{`
+                input:focus {
+                    border-color: ${theme.colors.primary} !important;
+                    outline: none;
+                    box-shadow: 0 0 0 3px ${theme.colors.primary}15;
+                }
+            `}</style>
         </div>
     );
 };

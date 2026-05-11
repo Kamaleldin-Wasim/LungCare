@@ -1,141 +1,76 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React from 'react';
+import { Activity, Brain, ShieldCheck } from 'lucide-react';
+import theme from '../theme';
 
 const HealthTools = () => {
-    const navigate = useNavigate();
-    const [isLogged, setIsLogged] = useState(localStorage.getItem('isLogged') === 'true');
-
-    useEffect(() => {
-        const checkAuth = () => { setIsLogged(localStorage.getItem('isLogged') === 'true'); };
-        window.addEventListener('storage', checkAuth);
-        window.addEventListener('authChange', checkAuth);
-        return () => {
-            window.removeEventListener('storage', checkAuth);
-            window.removeEventListener('authChange', checkAuth);
-        };
-    }, []);
-
-    const tools = [
-        { 
-            title: "AI Symptoms Checker",
-            img: "/ai-checker.jpg",
-            description: "Check symptoms and get smart health insights",
-            btn: "Try Assessment",
-            path: "/cancer-risk"
+    const features = [
+        {
+            icon: <Activity size={32} />,
+            title: "Smart Tracking",
+            desc: "Monitor your smoking habits and lung health progression with our intuitive AI-driven tools."
         },
-        { 
-            title: "Nicotine test Analysis",
-            img: "/biochemist-doctor-holds-blood-sample-260nw-2053268135.webp",
-            description: "Analyze nicotine levels remaining in your body",
-            btn: "Check Levels",
-            path: "/nicotine-test"
+        {
+            icon: <Brain size={32} />,
+            title: "Health Insights",
+            desc: "Get personalized medical insights and risk assessments based on the latest clinical research."
         },
-        { 
-            title: "Doctors and centers",
-            img: "/markus-frieauff-IJ0KiXl4uys-unsplash.jpg",
-            description: "Locate specialized doctors and centers nearby",
-            btn: "Find Now",
-            path: "/doctors-and-centers"
-        },
-        { 
-            title: "Quit Smoking Programs",
-            img: "/no-smoking-vaping-sign-ban-260nw-748866415.webp",
-            description: "Join structured programs tailored for you",
-            btn: "Start Journey",
-            path: "/quit-smoking-programs"
-        },
-        { 
-            title: "Quit Smoking Counter",
-            img: "/StopSmoking.jpg",
-            description: "Track your smoke-free days and money saved",
-            btn: "View Dashboard",
-            path: "/smoking-counter"
-        },
-        { 
-            title: "Survivors Community",
-            img: "/3840x0.webp",
-            description: "Connect and share experiences with others",
-            btn: "Join Now",
-            path: "/community"
+        {
+            icon: <ShieldCheck size={32} />,
+            title: "Expert Guided",
+            desc: "Access verified resources and connect with specialized doctors and diagnostic centers."
         }
     ];
 
-    const handleAction = (path) => {
-        if (isLogged) { navigate(path); } 
-        else { navigate('/login'); }
-    };
-
     return (
-        <section id="tools" className="bg-light py-5">
-            <div className="container py-lg-4">
-                <div className="text-center mb-5">
-                    <h2 className="fw-bold text-dark mb-2 display-6">Comprehensive Health Tools</h2>
-                    <p className="text-muted mx-auto" style={{maxWidth: '650px'}}>
-                        Empowering you with advanced tools for lung health awareness, prevention, and ongoing support.
-                    </p>
+        <section id="tools" style={{ padding: '120px 0' }}>
+            <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 1.5rem' }}>
+                <div style={{ textAlign: 'center', marginBottom: '5rem' }}>
+                    <h2 style={{ fontSize: '2.75rem', fontWeight: theme.typography.weights.extrabold, color: theme.colors.text, marginBottom: '1.25rem' }}>Integrated Clinical Ecosystem</h2>
+                    <p style={{ color: theme.colors.textSecondary, fontSize: '1.1rem', maxWidth: '600px', margin: '0 auto' }}>A unified platform designed to manage every aspect of respiratory preventative care.</p>
                 </div>
-
-                <div className="row g-4 justify-content-center">
-                    {tools.map((t, i) => (
-                        <div key={i} className="col-sm-6 col-lg-4">
-                            <div 
-                                className="card h-100 border-0 shadow-sm p-3 bg-white position-relative" 
-                                style={{ 
-                                    borderRadius: '24px', 
-                                    cursor: 'pointer', 
-                                    transition: 'all 0.3s ease-in-out' 
-                                }}
-                                onClick={() => handleAction(t.path)}
-                                onMouseOver={(e) => {
-                                    e.currentTarget.style.transform = 'translateY(-8px)';
-                                    e.currentTarget.style.boxShadow = '0 15px 30px rgba(0,0,0,0.1)';
-                                }}
-                                onMouseOut={(e) => {
-                                    e.currentTarget.style.transform = 'translateY(0)';
-                                    e.currentTarget.style.boxShadow = 'none';
-                                }}
-                            >
-
-                                {!isLogged && (
-                                    <div className="position-absolute top-0 end-0 m-3 z-3">
-                                        <span className="badge bg-warning text-dark px-3 py-2 shadow-sm rounded-pill d-flex align-items-center gap-1">
-                                            <i className="fas fa-lock small"></i> Locked
-                                        </span>
-                                    </div>
-                                )}
-
-
-                                <div className="position-relative overflow-hidden rounded-4 mb-3" style={{ height: '180px' }}>
-                                    <img 
-                                        src={t.img} 
-                                        className="w-100 h-100" 
-                                        alt={t.title} 
-                                        style={{ 
-                                            objectFit: 'cover',
-                                            filter: !isLogged ? 'grayscale(30%)' : 'none'
-                                        }} 
-                                    />
-                                </div>
-
-                                <div className="card-body d-flex flex-column p-0 px-2 text-start">
-                                    <h5 className="fw-bold mb-2 text-dark" style={{ minHeight: '3rem', display: 'flex', alignItems: 'center' }}>
-                                        {t.title}
-                                    </h5>
-                                    <p className="text-muted small mb-4 flex-grow-1">
-                                        {t.description}
-                                    </p>
-                                    <button 
-                                        className={`btn ${isLogged ? 'btn-primary' : 'btn-outline-primary'} w-100 py-2 fw-bold shadow-sm`} 
-                                        style={{ borderRadius: '12px' }}
-                                    >
-                                        {isLogged ? t.btn : "Login to Unlock"}
-                                    </button>
-                                </div>
+                <div className="row g-4">
+                    {features.map((f, i) => (
+                        <div key={i} className="col-lg-4">
+                            <div style={{
+                                background: theme.colors.surface,
+                                padding: '3.5rem 3rem',
+                                borderRadius: theme.radii['2xl'],
+                                boxShadow: theme.shadows.premium,
+                                height: '100%',
+                                transition: theme.transitions.default,
+                                border: `1px solid ${theme.colors.border}50`,
+                                textAlign: 'center'
+                            }} className="feature-card">
+                                <div style={{
+                                    width: '80px',
+                                    height: '80px',
+                                    background: theme.colors.primaryLight,
+                                    borderRadius: theme.radii.xl,
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    color: theme.colors.primary,
+                                    margin: '0 auto 2.5rem',
+                                    transition: '0.3s'
+                                }} className="feature-icon">{f.icon}</div>
+                                <h3 style={{ fontSize: '1.5rem', fontWeight: theme.typography.weights.bold, marginBottom: '1rem', color: theme.colors.text }}>{f.title}</h3>
+                                <p style={{ color: theme.colors.textSecondary, lineHeight: 1.8, margin: 0, fontSize: '1rem' }}>{f.desc}</p>
                             </div>
                         </div>
                     ))}
                 </div>
             </div>
+            <style>{`
+                .feature-card:hover {
+                    transform: translateY(-10px);
+                    border-color: ${theme.colors.primary}40 !important;
+                }
+                .feature-card:hover .feature-icon {
+                    background: ${theme.colors.primary} !important;
+                    color: #fff !important;
+                    transform: scale(1.1);
+                }
+            `}</style>
         </section>
     );
 };

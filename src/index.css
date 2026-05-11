@@ -1,34 +1,107 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap');
 
 :root {
-  --primary-blue: #2563eb;
-  --text-dark: #1e293b;
+  /* Syncing with theme.js tokens */
+  --primary: #0F52BA;
+  --primary-light: #E8F1FF;
+  --secondary: #0D9488;
+  --background: #F9FAFB;
+  --surface: #FFFFFF;
+  --text: #111827;
+  --text-secondary: #4B5563;
+  --border: #E5E7EB;
+  --success: #10B981;
+  --error: #EF4444;
+  --premium-shadow: 0 12px 40px rgba(15, 82, 186, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  font-family: 'Inter', sans-serif;
-  color: var(--text-dark);
-  background-color: #ffffff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background-color: var(--background);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-section {
-  padding: 80px 0;
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
 }
 
-.btn-primary {
-  background-color: var(--primary-blue) !important;
-  border: none !important;
-  padding: 10px 25px;
-  border-radius: 8px;
-  font-weight: 600;
+::-webkit-scrollbar-track {
+  background: var(--background);
 }
 
-.card {
-  border-radius: 15px !important;
-  overflow: hidden;
-  transition: 0.3s;
+::-webkit-scrollbar-thumb {
+  background: #D1D5DB;
+  border-radius: 10px;
+  border: 3px solid var(--background);
 }
 
-.card:hover {
-  box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+::-webkit-scrollbar-thumb:hover {
+  background: #9CA3AF;
+}
+
+/* Selection Color */
+::selection {
+  background-color: var(--primary-light);
+  color: var(--primary);
+}
+
+/* Global Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+  color: var(--text);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Utility Classes */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Polish for standard elements */
+button, input, textarea, select {
+  font-family: inherit;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+}
+
+/* SweetAlert2 Polish */
+.swal-custom-popup {
+  border-radius: 24px !important;
+  padding: 2rem !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+.swal2-title {
+  font-family: 'Outfit', sans-serif !important;
+  font-weight: 800 !important;
+}
+
+.swal2-confirm {
+  border-radius: 12px !important;
+  padding: 0.8rem 2rem !important;
+  font-weight: 700 !important;
+}
+
+/* Smooth Transitions */
+.transition-base {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }

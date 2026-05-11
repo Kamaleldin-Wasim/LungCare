@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import Swal from 'sweetalert2';
-import { Calendar, MapPin, User, CheckCircle, Ticket, Info } from 'lucide-react';
+import { Calendar, MapPin, User, CheckCircle, Ticket, Info, Clock, X } from 'lucide-react';
+import theme from '../theme';
 
 const Seminars = () => {
-
     const [seminars] = useState(() => {
         const savedSeminars = localStorage.getItem('global_seminars');
         if (savedSeminars) {
@@ -28,139 +28,198 @@ const Seminars = () => {
         setShowModal(false);
 
         Swal.fire({
-            title: 'Seat Reserved!',
-            text: `You have successfully registered for the ${selectedSeminar.name} seminar.`,
+            title: 'Registration Confirmed',
+            text: `Your seat for ${selectedSeminar.name} has been reserved. Check your email for the ticket.`,
             icon: 'success',
-            confirmButtonColor: '#0d6efd',
-            confirmButtonText: 'Got it!',
-            borderRadius: '15px'
+            confirmButtonColor: theme.colors.primary,
+            customClass: {
+                popup: 'swal-custom-popup'
+            }
         });
 
         setRegisteredIds([...registeredIds, selectedSeminar.id]);
     };
 
     return (
-        <section className="bg-light py-5 min-vh-100">
-            <div className="container py-lg-4">
-                <div className="text-center mb-5">
-                    <h2 className="fw-bold text-dark display-5">Upcoming Seminars</h2>
-                    <p className="text-muted mx-auto" style={{maxWidth: '600px'}}>
-                        Join our expert-led sessions to learn more about lung health and modern prevention techniques.
-                    </p>
+        <section style={{ padding: '100px 0', background: theme.colors.surface }} id="seminars">
+            <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 1.5rem' }}>
+                <div style={{ textAlign: 'center', marginBottom: '5rem' }}>
+                    <div style={{ 
+                        display: 'inline-flex', 
+                        alignItems: 'center', 
+                        gap: '0.5rem', 
+                        background: theme.colors.primaryLight, 
+                        color: theme.colors.primary, 
+                        padding: '0.5rem 1rem', 
+                        borderRadius: theme.radii.full, 
+                        fontSize: theme.typography.sizes.xs,
+                        fontWeight: theme.typography.weights.bold,
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.05em',
+                        marginBottom: '1rem'
+                    }}>
+                        <Calendar size={16} /> Live Education
+                    </div>
+                    <h2 style={{ fontSize: '2.5rem', fontWeight: theme.typography.weights.extrabold, color: theme.colors.text, marginBottom: '1rem' }}>Upcoming Seminars</h2>
+                    <p style={{ color: theme.colors.textSecondary, maxWidth: '600px', margin: '0 auto' }}>Join our expert-led sessions to learn more about lung health and modern prevention techniques.</p>
                 </div>
 
-                <div className="row g-4 justify-content-center">
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem', maxWidth: '900px', margin: '0 auto' }}>
                     {seminars.map((seminar) => (
-                        <div className="col-lg-9 col-xl-8" key={seminar.id}>
-                            <div className="card border-0 shadow-sm rounded-4 overflow-hidden position-relative seminar-card">
-                                <div className="row g-0">
-                                    {/* Left Accent Color */}
-                                    <div className="col-md-1 bg-primary d-none d-md-block" style={{width: '10px'}}></div>
-                                    
-                                    <div className="col-md-11 p-4 p-md-5 bg-white">
-                                        <div className="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
-                                            <div>
-                                                <span className="badge bg-primary-soft text-primary mb-2 px-3 py-2 rounded-pill small fw-bold" style={{backgroundColor: '#e7f1ff'}}>
-                                                    Live Event
-                                                </span>
-                                                <h3 className="fw-bold mb-1 text-dark">{seminar.name}</h3>
-                                            </div>
-                                            <div className="text-md-end">
-                                                <p className="text-primary fw-bold mb-0 d-flex align-items-center justify-content-md-end">
-                                                    <Calendar size={18} className="me-2" /> {seminar.time}
-                                                </p>
-                                            </div>
+                        <div key={seminar.id} style={{
+                            background: theme.colors.background,
+                            borderRadius: theme.radii['2xl'],
+                            overflow: 'hidden',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            boxShadow: theme.shadows. premium,
+                            transition: theme.transitions.default,
+                            border: `1px solid ${theme.colors.border}50`
+                        }} className="seminar-card">
+                            <div style={{ padding: '2.5rem', flex: 1 }}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem' }}>
+                                    <div>
+                                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: theme.colors.primary, marginBottom: '0.5rem', fontSize: '0.85rem', fontWeight: 'bold' }}>
+                                            <Clock size={16} /> {seminar.time}
                                         </div>
-
-                                        <hr className="my-4 opacity-25" />
-
-                                        <div className="row mb-4">
-                                            <div className="col-sm-6 mb-3 mb-sm-0">
-                                                <p className="text-muted small text-uppercase fw-bold mb-2">Location</p>
-                                                <p className="d-flex align-items-center text-dark fw-medium mb-0">
-                                                    <MapPin size={18} className="me-2 text-primary" /> {seminar.location}
-                                                </p>
-                                            </div>
-                                            <div className="col-sm-6">
-                                                <p className="text-muted small text-uppercase fw-bold mb-2">Keynote Speaker</p>
-                                                <p className="d-flex align-items-center text-dark fw-medium mb-0">
-                                                    <User size={18} className="me-2 text-primary" /> {seminar.speaker}
-                                                </p>
-                                            </div>
-                                        </div>
-
-                                        <button
-                                            className={`btn ${registeredIds.includes(seminar.id) ? 'btn-success disabled' : 'btn-primary'} w-100 py-3 fw-bold rounded-3 shadow-sm transition-all d-flex align-items-center justify-content-center gap-2`}
-                                            onClick={() => !registeredIds.includes(seminar.id) && handleOpenModal(seminar)}
-                                            style={{ fontSize: '1.1rem' }}
-                                        >
-                                            {registeredIds.includes(seminar.id) ? (
-                                                <><CheckCircle size={22} /> You are on the list!</>
-                                            ) : (
-                                                <><Ticket size={22} /> Claim Your Free Seat</>
-                                            )}
-                                        </button>
+                                        <h3 style={{ fontSize: '1.5rem', fontWeight: theme.typography.weights.bold, color: theme.colors.text, margin: 0 }}>{seminar.name}</h3>
+                                    </div>
+                                    <div style={{ background: theme.colors.surface, padding: '0.5rem 1rem', borderRadius: theme.radii.lg, border: `1px solid ${theme.colors.border}` }}>
+                                        <span style={{ fontSize: '0.75rem', fontWeight: 'bold', color: theme.colors.textSecondary }}>STATUS: </span>
+                                        <span style={{ fontSize: '0.75rem', fontWeight: 'bold', color: theme.colors.success }}>OPEN</span>
                                     </div>
                                 </div>
+
+                                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.5rem', marginBottom: '2.5rem' }}>
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                                        <div style={{ width: '40px', height: '40px', background: '#fff', borderRadius: theme.radii.md, display: 'flex', alignItems: 'center', justifyCenter: 'center', color: theme.colors.primary, boxShadow: theme.shadows.sm }}>
+                                            <MapPin size={20} style={{ margin: 'auto' }} />
+                                        </div>
+                                        <div>
+                                            <div style={{ fontSize: '0.75rem', color: theme.colors.textSecondary, fontWeight: 'bold' }}>LOCATION</div>
+                                            <div style={{ fontSize: '0.95rem', fontWeight: theme.typography.weights.semibold }}>{seminar.location}</div>
+                                        </div>
+                                    </div>
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                                        <div style={{ width: '40px', height: '40px', background: '#fff', borderRadius: theme.radii.md, display: 'flex', alignItems: 'center', justifyCenter: 'center', color: theme.colors.primary, boxShadow: theme.shadows.sm }}>
+                                            <User size={20} style={{ margin: 'auto' }} />
+                                        </div>
+                                        <div>
+                                            <div style={{ fontSize: '0.75rem', color: theme.colors.textSecondary, fontWeight: 'bold' }}>SPEAKER</div>
+                                            <div style={{ fontSize: '0.95rem', fontWeight: theme.typography.weights.semibold }}>{seminar.speaker}</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button
+                                    onClick={() => !registeredIds.includes(seminar.id) && handleOpenModal(seminar)}
+                                    style={{
+                                        width: '100%',
+                                        padding: '1rem',
+                                        background: registeredIds.includes(seminar.id) ? theme.colors.success : theme.colors.primary,
+                                        color: '#fff',
+                                        border: 'none',
+                                        borderRadius: theme.radii.xl,
+                                        fontWeight: theme.typography.weights.bold,
+                                        fontSize: theme.typography.sizes.base,
+                                        cursor: registeredIds.includes(seminar.id) ? 'default' : 'pointer',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        gap: '0.75rem',
+                                        transition: theme.transitions.default,
+                                        boxShadow: theme.shadows. premium
+                                    }}
+                                >
+                                    {registeredIds.includes(seminar.id) ? (
+                                        <><CheckCircle size={20} /> Successfully Registered</>
+                                    ) : (
+                                        <><Ticket size={20} /> Register for Free</>
+                                    )}
+                                </button>
                             </div>
                         </div>
                     ))}
-
-                    {seminars.length === 0 && (
-                        <div className="text-center py-5">
-                            <div className="bg-white d-inline-block p-4 rounded-circle shadow-sm mb-4">
-                                <Info size={48} className="text-muted" />
-                            </div>
-                            <h5 className="text-muted fw-normal">There are no seminars scheduled at this moment.</h5>
-                            <p className="text-muted small">Please check back later or subscribe to our newsletter.</p>
-                        </div>
-                    )}
                 </div>
             </div>
 
+            {/* Registration Modal */}
             {showModal && (
-                <div className="modal show d-block" tabIndex="-1" style={{ backgroundColor: 'rgba(13, 22, 46, 0.85)', backdropFilter: 'blur(8px)' }}>
-                    <div className="modal-dialog modal-dialog-centered">
-                        <div className="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
-                            <div className="modal-header border-0 bg-primary text-white p-4">
-                                <div>
-                                    <h5 className="modal-title fw-bold">Seminar Registration</h5>
-                                    <p className="small mb-0 opacity-75">{selectedSeminar?.name}</p>
-                                </div>
-                                <button type="button" className="btn-close btn-close-white" onClick={() => setShowModal(false)}></button>
-                            </div>
+                <div style={{
+                    position: 'fixed',
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    background: 'rgba(15, 24, 42, 0.8)',
+                    backdropFilter: 'blur(8px)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    zIndex: 2000,
+                    padding: '1.5rem'
+                }}>
+                    <div style={{
+                        background: theme.colors.surface,
+                        width: '100%',
+                        maxWidth: '500px',
+                        borderRadius: theme.radii['2xl'],
+                        boxShadow: theme.shadows.xl,
+                        overflow: 'hidden',
+                        position: 'relative'
+                    }}>
+                        <button 
+                            onClick={() => setShowModal(false)}
+                            style={{ position: 'absolute', top: '1.5rem', right: '1.5rem', background: 'none', border: 'none', color: theme.colors.muted, cursor: 'pointer' }}
+                        >
+                            <X size={24} />
+                        </button>
+                        
+                        <div style={{ padding: '3rem' }}>
+                            <h3 style={{ fontSize: '1.5rem', fontWeight: theme.typography.weights.extrabold, marginBottom: '0.5rem' }}>Join Seminar</h3>
+                            <p style={{ color: theme.colors.textSecondary, fontSize: '0.95rem', marginBottom: '2.5rem' }}>{selectedSeminar?.name}</p>
+
                             <form onSubmit={handleConfirmRegistration}>
-                                <div className="modal-body p-4">
-                                    <div className="mb-3">
-                                        <label className="form-label fw-bold text-dark small">FULL NAME</label>
-                                        <input type="text" className="form-control form-control-lg border-2 shadow-none fs-6" placeholder="John Doe" required style={{borderRadius: '10px'}} />
-                                    </div>
-                                    <div className="mb-4">
-                                        <label className="form-label fw-bold text-dark small">EMAIL ADDRESS</label>
-                                        <input type="email" className="form-control form-control-lg border-2 shadow-none fs-6" placeholder="john@example.com" required style={{borderRadius: '10px'}} />
-                                    </div>
-                                    <div className="alert alert-info border-0 rounded-3 mb-0 d-flex gap-3">
-                                        <Info size={20} className="flex-shrink-0" />
-                                        <p className="small mb-0">
-                                            By registering, you agree to receive reminders and materials related to this seminar via email.
-                                        </p>
-                                    </div>
+                                <div style={{ marginBottom: '1.5rem' }}>
+                                    <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 'bold', color: theme.colors.textSecondary, marginBottom: '0.5rem' }}>FULL NAME</label>
+                                    <input type="text" placeholder="John Doe" required style={{ width: '100%', padding: '0.875rem', borderRadius: theme.radii.lg, border: `1.5px solid ${theme.colors.border}`, background: theme.colors.background }} />
                                 </div>
-                                <div className="modal-footer border-0 p-4 pt-0">
-                                    <button type="button" className="btn btn-light fw-bold px-4 py-2" onClick={() => setShowModal(false)} style={{borderRadius: '10px'}}>Cancel</button>
-                                    <button type="submit" className="btn btn-primary fw-bold px-5 py-2 shadow" style={{borderRadius: '10px'}}>Confirm Seat</button>
+                                <div style={{ marginBottom: '2rem' }}>
+                                    <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 'bold', color: theme.colors.textSecondary, marginBottom: '0.5rem' }}>EMAIL ADDRESS</label>
+                                    <input type="email" placeholder="john@example.com" required style={{ width: '100%', padding: '0.875rem', borderRadius: theme.radii.lg, border: `1.5px solid ${theme.colors.border}`, background: theme.colors.background }} />
                                 </div>
+
+                                <button type="submit" style={{
+                                    width: '100%',
+                                    padding: '1rem',
+                                    background: theme.colors.primary,
+                                    color: '#fff',
+                                    border: 'none',
+                                    borderRadius: theme.radii.lg,
+                                    fontWeight: 'bold',
+                                    cursor: 'pointer',
+                                    boxShadow: theme.shadows.premium
+                                }}>Confirm Registration</button>
                             </form>
                         </div>
                     </div>
                 </div>
             )}
 
-            <style dangerouslySetInnerHTML={{ __html: `
-                .seminar-card { transition: all 0.3s ease; }
-                .seminar-card:hover { transform: translateY(-5px); box-shadow: 0 1rem 3rem rgba(0,0,0,0.1) !important; }
-                .bg-primary-soft { background-color: #eef4ff; }
-            ` }} />
+            <style>{`
+                .seminar-card:hover {
+                    transform: translateY(-5px);
+                    box-shadow: 0 20px 40px rgba(0,0,0,0.08) !important;
+                }
+                .swal-custom-popup {
+                    border-radius: ${theme.radii['2xl']} !important;
+                }
+                input:focus {
+                    border-color: ${theme.colors.primary} !important;
+                    outline: none;
+                    background: #fff !important;
+                }
+            `}</style>
         </section>
     );
 };

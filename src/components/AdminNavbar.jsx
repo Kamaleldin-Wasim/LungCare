@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Users, HeartPulse, Building2, LogOut, Globe, Menu, X } from 'lucide-react';
+import { useNavigate, Link } from 'react-router-dom';
+import { Users, HeartPulse, Building2, LogOut, Globe, Menu, X, ShieldAlert, LayoutDashboard } from 'lucide-react';
+import theme from '../theme';
 
 const AdminNavbar = () => {
     const navigate = useNavigate();
@@ -17,58 +18,184 @@ const AdminNavbar = () => {
     };
 
     return (
-        <nav className="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow-sm">
-            <div className="container-fluid px-lg-5 py-3">
+        <nav style={{
+            background: theme.colors.text, // Darker for admin contrast
+            padding: '1rem 0',
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            right: 0,
+            zIndex: 1000,
+            boxShadow: theme.shadows.lg
+        }}>
+            <div style={{
+                maxWidth: '1400px',
+                margin: '0 auto',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                padding: '0 2rem'
+            }}>
                 {/* Brand */}
-                <span 
-                    className="navbar-brand fw-bold text-info d-flex align-items-center" 
-                    onClick={() => navItemClick('/admin')} 
-                    style={{cursor: 'pointer', fontSize: '1.4rem'}}
+                <div 
+                    onClick={() => navItemClick('/admin')}
+                    style={{ 
+                        display: 'flex', 
+                        alignItems: 'center', 
+                        gap: '0.75rem', 
+                        cursor: 'pointer' 
+                    }}
                 >
-                    LungCare 
-                    <span className="badge bg-info text-dark ms-2 d-none d-sm-inline-block" style={{fontSize: '0.7rem'}}>Admin Panel</span>
-                </span>
-                
-                {/* Mobile Toggler Button */}
-                <button 
-                    className="navbar-toggler border-0 shadow-none text-info" 
-                    type="button" 
-                    onClick={() => setIsMenuOpen(!isMenuOpen)}
-                >
-                    {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
-                </button>
+                    <div style={{
+                        width: '36px',
+                        height: '36px',
+                        background: theme.colors.primary,
+                        borderRadius: theme.radii.md,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center'
+                    }}>
+                        <ShieldAlert color="#fff" size={22} />
+                    </div>
+                    <div style={{ display: 'flex', flexDirection: 'column' }}>
+                        <span style={{
+                            fontFamily: theme.typography.headingFont,
+                            fontSize: '1.25rem',
+                            fontWeight: theme.typography.weights.extrabold,
+                            color: '#fff',
+                            lineHeight: 1
+                        }}>LungCare</span>
+                        <span style={{ fontSize: '0.65rem', color: theme.colors.primary, fontWeight: theme.typography.weights.bold, textTransform: 'uppercase', letterSpacing: '0.1em', marginTop: '2px' }}>Admin Console</span>
+                    </div>
+                </div>
 
-                {/* Navbar Content */}
-                <div className={`collapse navbar-collapse ${isMenuOpen ? 'show' : ''}`} id="adminNav">
-                    <ul className="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-3 ps-lg-4 mt-3 mt-lg-0">
-                        <li className="nav-item">
-                            <button className="nav-link btn border-0 d-flex align-items-center gap-2 text-start w-100" onClick={() => navItemClick('/admin/doctors')}>
-                                <Users size={18} className="text-info" /> Doctors
+                {/* Desktop Menu */}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '2rem' }} className="admin-nav-desktop">
+                    <div style={{ display: 'flex', gap: '1rem' }}>
+                        {[
+                            { label: 'Overview', path: '/admin', icon: <LayoutDashboard size={18} /> },
+                            { label: 'Doctors', path: '/admin/doctors', icon: <Users size={18} /> },
+                            { label: 'Facilities', path: '/admin/hospitals', icon: <Building2 size={18} /> },
+                            { label: 'Stories', path: '/admin/stories', icon: <HeartPulse size={18} /> }
+                        ].map((item, idx) => (
+                            <button
+                                key={idx}
+                                onClick={() => navItemClick(item.path)}
+                                style={{
+                                    background: 'none',
+                                    border: 'none',
+                                    color: 'rgba(255,255,255,0.7)',
+                                    fontSize: theme.typography.sizes.sm,
+                                    fontWeight: theme.typography.weights.medium,
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: '0.5rem',
+                                    padding: '0.5rem 1rem',
+                                    borderRadius: theme.radii.md,
+                                    cursor: 'pointer',
+                                    transition: theme.transitions.fast
+                                }}
+                                onMouseOver={e => { e.currentTarget.style.color = '#fff'; e.currentTarget.style.background = 'rgba(255,255,255,0.1)'; }}
+                                onMouseOut={e => { e.currentTarget.style.color = 'rgba(255,255,255,0.7)'; e.currentTarget.style.background = 'none'; }}
+                            >
+                                {item.icon} {item.label}
                             </button>
-                        </li>
-                        <li className="nav-item">
-                            <button className="nav-link btn border-0 d-flex align-items-center gap-2 text-start w-100" onClick={() => navItemClick('/admin/hospitals')}>
-                                <Building2 size={18} className="text-info" /> Hospitals
-                            </button>
-                        </li>
-                        <li className="nav-item">
-                            <button className="nav-link btn border-0 d-flex align-items-center gap-2 text-start w-100" onClick={() => navItemClick('/admin/stories')}>
-                                <HeartPulse size={18} className="text-info" /> Stories
-                            </button>
-                        </li>
-                    </ul>
-                    
-                    {/* Action Buttons */}
-                    <div className="d-flex flex-column flex-lg-row gap-2 gap-lg-3 align-items-lg-center mt-3 mt-lg-0  border-secondary pt-3 pt-lg-0 border-lg-0">
-                        <button className="btn btn-outline-info btn-sm d-flex align-items-center justify-content-center gap-2 px-3 py-2 py-lg-1" onClick={() => navItemClick('/')}>
-                            <Globe size={16} /> View Site
+                        ))}
+                    </div>
+
+                    <div style={{ height: '24px', width: '1px', background: 'rgba(255,255,255,0.1)' }} />
+
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                        <button 
+                            onClick={() => navItemClick('/')}
+                            style={{
+                                background: 'rgba(255,255,255,0.05)',
+                                color: '#fff',
+                                border: '1px solid rgba(255,255,255,0.1)',
+                                padding: '0.5rem 1rem',
+                                borderRadius: theme.radii.full,
+                                fontSize: theme.typography.sizes.xs,
+                                fontWeight: theme.typography.weights.bold,
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '0.5rem',
+                                cursor: 'pointer'
+                            }}
+                        >
+                            <Globe size={14} /> Live Site
                         </button>
-                        <button className="btn btn-danger btn-sm d-flex align-items-center justify-content-center gap-2 px-3 py-2 py-lg-1" onClick={handleLogout}>
-                            <LogOut size={16} /> Logout
+                        <button 
+                            onClick={handleLogout}
+                            style={{
+                                background: theme.colors.error + '20',
+                                color: theme.colors.error,
+                                border: `1px solid ${theme.colors.error}40`,
+                                padding: '0.5rem 1rem',
+                                borderRadius: theme.radii.full,
+                                fontSize: theme.typography.sizes.xs,
+                                fontWeight: theme.typography.weights.bold,
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '0.5rem',
+                                cursor: 'pointer'
+                            }}
+                        >
+                            <LogOut size={14} /> Exit
                         </button>
                     </div>
                 </div>
+
+                {/* Mobile Toggle */}
+                <button 
+                    onClick={() => setIsMenuOpen(!isMenuOpen)}
+                    style={{
+                        display: 'none',
+                        background: 'none',
+                        border: 'none',
+                        color: '#fff',
+                        cursor: 'pointer'
+                    }}
+                    className="admin-nav-mobile-toggle"
+                >
+                    {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
+                </button>
             </div>
+
+            {/* Mobile Menu */}
+            {isMenuOpen && (
+                <div style={{
+                    position: 'absolute',
+                    top: '100%',
+                    left: 0,
+                    right: 0,
+                    background: theme.colors.text,
+                    padding: '2rem',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '1rem',
+                    borderTop: '1px solid rgba(255,255,255,0.1)'
+                }}>
+                    {['Overview', 'Doctors', 'Facilities', 'Stories'].map((item) => (
+                        <button key={item} style={{
+                            background: 'none',
+                            border: 'none',
+                            color: '#fff',
+                            textAlign: 'left',
+                            fontSize: '1.1rem',
+                            padding: '0.5rem 0'
+                        }}>{item}</button>
+                    ))}
+                    <div style={{ height: '1px', background: 'rgba(255,255,255,0.1)', margin: '1rem 0' }} />
+                    <button onClick={handleLogout} style={{ color: theme.colors.error, background: 'none', border: 'none', textAlign: 'left', fontWeight: 'bold' }}>Sign Out</button>
+                </div>
+            )}
+
+            <style>{`
+                @media (max-width: 992px) {
+                    .admin-nav-desktop { display: none !important; }
+                    .admin-nav-mobile-toggle { display: block !important; }
+                }
+            `}</style>
         </nav>
     );
 };

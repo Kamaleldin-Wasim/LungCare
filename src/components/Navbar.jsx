@@ -1,139 +1,291 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
+import { Menu, X, User, LogOut, LayoutDashboard, HeartPulse } from 'lucide-react';
+import theme from '../theme';
+import { useAuth } from '../context/AuthContext';
 
 const Navbar = () => {
     const navigate = useNavigate();
     const location = useLocation();
-    const [isLoggedIn, setIsLoggedIn] = useState(() => {
-        const logged = localStorage.getItem('isLogged');
-        return logged === 'true';
-    });
+    const { isLoggedIn, logout } = useAuth();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-    const checkLoginStatus = () => {
-        const logged = localStorage.getItem('isLogged');
-        setIsLoggedIn(logged === 'true');
-    };
+    const [scrolled, setScrolled] = useState(false);
 
     useEffect(() => {
-        window.addEventListener('storage', checkLoginStatus);
-        checkLoginStatus();
-        return () => window.removeEventListener('storage', checkLoginStatus);
-    }, [location]);
+        const handleScroll = () => setScrolled(window.scrollY > 20);
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
 
-    const handleScroll = (sectionId) => {
+    const handleLogout = () => {
+        logout();
+        navigate('/');
+    };
+
+
+    const handleScrollTo = (id) => {
         setIsMenuOpen(false);
         if (location.pathname !== '/') {
             navigate('/');
             setTimeout(() => {
-                const element = document.getElementById(sectionId);
-                if (element) element.scrollIntoView({ behavior: 'smooth' });
+                document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
             }, 100);
         } else {
-            const element = document.getElementById(sectionId);
-            if (element) element.scrollIntoView({ behavior: 'smooth' });
+            document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
         }
     };
 
-    const handleNavigate = (path) => {
-        setIsMenuOpen(false);
-        navigate(path);
-    };
+    const navLinks = [
+        { label: 'Overview', id: 'hero' },
+        { label: 'Health Tools', id: 'tools' },
+        { label: 'Education', id: 'education' },
+        { label: 'Community', id: 'stories' },
+        { label: 'Contact', id: 'contact' },
+    ];
 
     return (
-        <nav 
-            className="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm py-2 py-lg-4" 
-            style={{ 
-                margin: 0, 
-                border: 'none', 
-                paddingBottom: '0px',
-                zIndex: 1050 
+        <nav
+            style={{
+                background: scrolled ? theme.colors.glass : theme.colors.surface,
+                backdropFilter: scrolled ? 'blur(12px)' : 'none',
+                borderBottom: scrolled ? `1px solid ${theme.colors.border}` : '1px solid transparent',
+                position: 'fixed',
+                top: 0,
+                left: 0,
+                right: 0,
+                zIndex: 1000,
+                transition: theme.transitions.default,
+                padding: scrolled ? '0.75rem 0' : '1.25rem 0',
             }}
         >
-            <div className="container">
-                <span 
-                    className="navbar-brand fw-bold fs-3 text-primary d-flex align-items-center" 
-                    style={{ cursor: 'pointer', letterSpacing: '-1px' }} 
-                    onClick={() => handleNavigate('/')}
-                >
-                    LungCare
-                </span>
+            <div style={{
+                maxWidth: '1200px',
+                margin: '0 auto',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                padding: '0 1.5rem',
+            }}>
+                {/* Logo */}
+                <Link to={isLoggedIn ? "/profile" : "/"} style={{ 
+                    textDecoration: 'none', 
+                    display: 'flex', 
+                    alignItems: 'center', 
+                    gap: '0.75rem' 
+                }}>
+                    <div style={{
+                        width: '40px',
+                        height: '40px',
+                        background: theme.colors.gradient,
+                        borderRadius: theme.radii.lg,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        boxShadow: theme.shadows.premium
+                    }}>
+                        <HeartPulse color="#fff" size={24} />
+                    </div>
+                    <span style={{
+                        fontFamily: theme.typography.headingFont,
+                        fontSize: '1.5rem',
+                        fontWeight: theme.typography.weights.extrabold,
+                        color: theme.colors.primary,
+                        letterSpacing: '-0.02em'
+                    }}>LungCare</span>
+                </Link>
 
-                <button
-                    className="navbar-toggler border-0 shadow-none"
-                    type="button"
-                    onClick={() => setIsMenuOpen(!isMenuOpen)}
-                >
-                    <span className="navbar-toggler-icon"></span>
-                </button>
 
-                <div className={`collapse navbar-collapse ${isMenuOpen ? 'show' : ''}`} id="navbarNav">
-                    <ul className="navbar-nav gap-lg-3 fw-medium mt-3 mt-lg-0 mx-auto text-start">
-                        {isLoggedIn && (
-                            <li className="nav-item d-lg-none border-bottom pb-3 mb-2">
-                                <div 
-                                    className="d-flex align-items-center gap-3 p-2 rounded-3 bg-light" 
-                                    onClick={() => handleNavigate('/profile')}
-                                    style={{ cursor: 'pointer' }}
-                                >
-                                    <img
-                                        src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
-                                        alt="Profile"
-                                        className="rounded-circle border border-2 border-primary"
-                                        style={{ width: '45px', height: '45px' }}
-                                    />
-                                    <div>
-                                        <span className="fw-bold d-block text-dark">My Profile</span>
-                                        <small className="text-muted">Account Settings</small>
-                                    </div>
-                                </div>
-                            </li>
+                {/* Desktop Links */}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '2.5rem' }} className="nav-desktop">
+                    <div style={{ display: 'flex', gap: '1.5rem' }}>
+                        {navLinks.map((link) => (
+                            <button
+                                key={link.id}
+                                onClick={() => handleScrollTo(link.id)}
+                                style={{
+                                    background: 'none',
+                                    border: 'none',
+                                    color: theme.colors.textSecondary,
+                                    fontSize: theme.typography.sizes.sm,
+                                    fontWeight: theme.typography.weights.medium,
+                                    cursor: 'pointer',
+                                    transition: theme.transitions.fast,
+                                    padding: '0.5rem',
+                                }}
+                                onMouseOver={e => e.currentTarget.style.color = theme.colors.primary}
+                                onMouseOut={e => e.currentTarget.style.color = theme.colors.textSecondary}
+                            >
+                                {link.label}
+                            </button>
+                        ))}
+                    </div>
+
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', borderLeft: `1px solid ${theme.colors.border}`, paddingLeft: '1.5rem' }}>
+                        {isLoggedIn ? (
+                            <>
+                                <button
+                                    onClick={() => navigate('/profile')}
+                                style={{
+                                    background: theme.colors.primaryLight,
+                                    color: theme.colors.primary,
+                                    border: 'none',
+                                    padding: '0.6rem 1.2rem',
+                                    borderRadius: theme.radii.full,
+                                    fontWeight: theme.typography.weights.semibold,
+                                    fontSize: theme.typography.sizes.sm,
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: '0.5rem',
+                                    cursor: 'pointer',
+                                    transition: theme.transitions.default
+                                }}
+                                onMouseOver={e => e.currentTarget.style.background = theme.colors.primary + '15'}
+                                onMouseOut={e => e.currentTarget.style.background = theme.colors.primaryLight}
+                            >
+                                <LayoutDashboard size={16} /> Dashboard
+                            </button>
+                            <button
+                                onClick={handleLogout}
+                                style={{
+                                    background: 'none',
+                                    border: `1px solid ${theme.colors.border}`,
+                                    color: theme.colors.textSecondary,
+                                    width: '36px',
+                                    height: '36px',
+                                    borderRadius: '50%',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    cursor: 'pointer',
+                                    transition: theme.transitions.default
+                                }}
+                                onMouseOver={e => {
+                                    e.currentTarget.style.color = theme.colors.error;
+                                    e.currentTarget.style.borderColor = theme.colors.error + '40';
+                                }}
+                                onMouseOut={e => {
+                                    e.currentTarget.style.color = theme.colors.textSecondary;
+                                    e.currentTarget.style.borderColor = theme.colors.border;
+                                }}
+                                title="Sign Out"
+                            >
+                                <LogOut size={16} />
+                            </button>
+                        </>
+                        ) : (
+                            <>
+                                <Link to="/login" style={{ 
+                                    textDecoration: 'none', 
+                                    color: theme.colors.textSecondary,
+                                    fontSize: theme.typography.sizes.sm,
+                                    fontWeight: theme.typography.weights.semibold
+                                }}>Sign In</Link>
+                                <Link to="/signup" style={{ 
+                                    textDecoration: 'none', 
+                                    background: theme.colors.primary,
+                                    color: '#fff',
+                                    padding: '0.6rem 1.4rem',
+                                    borderRadius: theme.radii.full,
+                                    fontSize: theme.typography.sizes.sm,
+                                    fontWeight: theme.typography.weights.bold,
+                                    boxShadow: theme.shadows.premium,
+                                    transition: theme.transitions.default
+                                }}>Join Free</Link>
+                            </>
                         )}
-                        <li className="nav-item">
-                            <button className="nav-link btn border-0 bg-transparent text-start w-100 hover-link" onClick={() => handleNavigate('/')}>Home</button>
-                        </li>
-                        <li className="nav-item">
-                            <button className="nav-link btn border-0 bg-transparent text-start w-100 hover-link" onClick={() => handleScroll('about')}>About</button>
-                        </li>
-                        <li className="nav-item">
-                            <button className="nav-link btn border-0 bg-transparent text-start w-100 hover-link" onClick={() => handleScroll('tools')}>Tools</button>
-                        </li>
-                        <li className="nav-item">
-                            <button className="nav-link btn border-0 bg-transparent text-start w-100 hover-link" onClick={() => handleScroll('awareness')}>Awareness</button>
-                        </li>
-                        <li className="nav-item">
-                            <button className="nav-link btn border-0 bg-transparent text-start w-100 hover-link" onClick={() => handleScroll('contact')}>Contact</button>
-                        </li>
-                    </ul>
+                    </div>
                 </div>
 
-                <div className="d-none d-lg-flex align-items-center ms-lg-3">
-                    {isLoggedIn ? (
-                        <img
-                            src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
-                            alt="Profile"
-                            className="rounded-circle border border-2 border-primary shadow-sm profile-img-hover"
-                            style={{ width: '42px', height: '42px', cursor: 'pointer', transition: '0.3s' }}
-                            onClick={() => navigate('/profile')}
-                        />
-                    ) : (
-                        <button 
-                            className="btn btn-primary px-4 py-2 fw-bold shadow-sm" 
-                            onClick={() => navigate('/login')} 
-                            style={{ borderRadius: '10px' }}
-                        >
-                            Login
-                        </button>
-                    )}
-                </div>
+                {/* Mobile Toggle */}
+                <button
+                    onClick={() => setIsMenuOpen(!isMenuOpen)}
+                    style={{
+                        display: 'none',
+                        background: 'none',
+                        border: 'none',
+                        color: theme.colors.text,
+                        cursor: 'pointer'
+                    }}
+                    className="nav-mobile-toggle"
+                >
+                    {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
+                </button>
             </div>
 
-            <style dangerouslySetInnerHTML={{ __html: `
-                .hover-link:hover { color: #0d6efd !important; transform: translateX(5px); transition: 0.3s; }
-                @media (min-width: 992px) { .hover-link:hover { transform: translateY(-2px); } }
-                .profile-img-hover:hover { transform: scale(1.1); border-color: #0a58ca !important; }
-                .navbar { border-bottom: none !important; }
-            ` }} />
+            {/* Mobile Menu */}
+            {isMenuOpen && (
+                <div style={{
+                    position: 'absolute',
+                    top: '100%',
+                    left: 0,
+                    right: 0,
+                    background: theme.colors.surface,
+                    padding: '2rem',
+                    boxShadow: theme.shadows.xl,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '1.5rem',
+                    borderTop: `1px solid ${theme.colors.border}`
+                }}>
+                    {navLinks.map((link) => (
+                        <button
+                            key={link.id}
+                            onClick={() => handleScrollTo(link.id)}
+                            style={{
+                                background: 'none',
+                                border: 'none',
+                                textAlign: 'left',
+                                fontSize: theme.typography.sizes.lg,
+                                color: theme.colors.text,
+                                fontWeight: theme.typography.weights.medium
+                            }}
+                        >
+                            {link.label}
+                        </button>
+                    ))}
+                    <div style={{ height: '1px', background: theme.colors.border }} />
+                    {isLoggedIn ? (
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                            <button onClick={() => { setIsMenuOpen(false); navigate('/profile'); }} style={{
+                                background: theme.colors.primary,
+                                color: '#fff',
+                                padding: '1rem',
+                                borderRadius: theme.radii.lg,
+                                border: 'none',
+                                fontWeight: theme.typography.weights.bold,
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                gap: '0.75rem'
+                            }}><LayoutDashboard size={18} /> Dashboard</button>
+                            <button onClick={() => { setIsMenuOpen(false); handleLogout(); }} style={{
+                                background: 'transparent',
+                                color: theme.colors.error,
+                                padding: '1rem',
+                                borderRadius: theme.radii.lg,
+                                border: `1px solid ${theme.colors.error}30`,
+                                fontWeight: theme.typography.weights.bold,
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                gap: '0.75rem'
+                            }}><LogOut size={18} /> Sign Out</button>
+                        </div>
+                    ) : (
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                            <Link to="/login" style={{ textDecoration: 'none', color: theme.colors.text, fontWeight: theme.typography.weights.semibold, textAlign: 'center' }}>Sign In</Link>
+                            <Link to="/signup" style={{ textDecoration: 'none', background: theme.colors.primary, color: '#fff', padding: '1rem', borderRadius: theme.radii.lg, fontWeight: theme.typography.weights.bold, textAlign: 'center' }}>Join Free</Link>
+                        </div>
+                    )}
+                </div>
+            )}
+
+            <style>{`
+                @media (max-width: 992px) {
+                    .nav-desktop { display: none !important; }
+                    .nav-mobile-toggle { display: block !important; }
+                }
+            `}</style>
         </nav>
     );
 };
