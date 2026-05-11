@@ -83,7 +83,7 @@ const AdminHome = () => {
             <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '0 2rem' }}>
                 
                 {/* Dashboard Header */}
-                <div style={{ marginBottom: '3rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+                <div style={{ marginBottom: '3rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1.5rem' }} className="admin-header">
                     <div>
                         <h1 style={{ fontSize: '2.5rem', fontWeight: theme.typography.weights.extrabold, color: theme.colors.text, margin: 0 }}>Infrastructure Overview</h1>
                         <p style={{ color: theme.colors.textSecondary, marginTop: '0.5rem', fontSize: '1.1rem' }}>Global monitoring and management of LungCare health assets.</p>
@@ -247,6 +247,13 @@ const AdminHome = () => {
                     border-color: ${theme.colors.primary} !important;
                     outline: none;
                     box-shadow: 0 0 0 3px ${theme.colors.primary}15;
+                }
+                @media (max-width: 992px) {
+                    .admin-header { flex-direction: column; alignItems: flex-start !important; }
+                    .admin-header h1 { fontSize: 2rem !important; }
+                }
+                @media (max-width: 768px) {
+                    .admin-header h1 { fontSize: 1.75rem !important; }
                 }
             `}</style>
         </div>

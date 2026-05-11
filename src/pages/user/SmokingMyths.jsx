@@ -200,6 +200,14 @@ const SmokingMyths = () => {
                     transform: translateY(-5px);
                     box-shadow: 0 20px 40px rgba(15, 82, 186, 0.3) !important;
                 }
+                @media (max-width: 992px) {
+                    header h1 { fontSize: 2.5rem !important; }
+                    header p { fontSize: 1.1rem !important; }
+                }
+                @media (max-width: 768px) {
+                    header h1 { fontSize: 2rem !important; }
+                    .cta-btn { width: 100%; justify-content: center; }
+                }
             `}</style>
         </div>
     );

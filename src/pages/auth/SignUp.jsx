@@ -90,7 +90,7 @@ const SignUp = () => {
                 boxShadow: theme.shadows. premium,
                 padding: '3rem',
                 position: 'relative'
-            }}>
+            }} className="signup-card">
                 <button 
                     onClick={() => navigate('/')}
                     style={{
@@ -240,6 +240,9 @@ const SignUp = () => {
                 .auth-input:focus {
                     border-color: ${theme.colors.primary} !important;
                     box-shadow: 0 0 0 4px ${theme.colors.primary}15 !important;
+                }
+                @media (max-width: 480px) {
+                    .signup-card { padding: 2rem !important; }
                 }
             `}</style>
         </div>

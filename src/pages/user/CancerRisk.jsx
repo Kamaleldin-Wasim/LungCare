@@ -98,7 +98,7 @@ const CancerRisk = () => {
                     <ArrowLeft size={16} /> Back to Dashboard
                 </button>
 
-                <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
+                <div style={{ textAlign: 'center', marginBottom: '3rem' }} className="assessment-header">
                     <div style={{ 
                         display: 'inline-flex', 
                         alignItems: 'center', 
@@ -274,6 +274,14 @@ const CancerRisk = () => {
                 .risk-option-btn:hover .arrow-box {
                     background: ${theme.colors.primary} !important;
                     color: #fff !important;
+                }
+                @media (max-width: 992px) {
+                    .assessment-header h1 { fontSize: 2rem !important; }
+                    .assessment-header p { fontSize: 1rem !important; }
+                }
+                @media (max-width: 768px) {
+                    .assessment-header h1 { fontSize: 1.75rem !important; }
+                    .risk-option-btn { padding: 1rem !important; }
                 }
             `}</style>
         </div>

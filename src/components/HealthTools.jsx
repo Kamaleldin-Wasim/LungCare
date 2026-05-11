@@ -70,6 +70,14 @@ const HealthTools = () => {
                     color: #fff !important;
                     transform: scale(1.1);
                 }
+                @media (max-width: 992px) {
+                    #tools { padding: 80px 0 !important; }
+                    #tools h2 { fontSize: 2.25rem !important; }
+                }
+                @media (max-width: 768px) {
+                    #tools h2 { fontSize: 1.85rem !important; }
+                    .feature-card { padding: 2.5rem 2rem !important; }
+                }
             `}</style>
         </section>
     );

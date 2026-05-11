@@ -111,6 +111,15 @@ const Education = () => {
                     border-color: ${theme.colors.primary} !important;
                     transform: translateX(10px);
                 }
+                @media (max-width: 992px) {
+                    #education { padding: 80px 0 !important; }
+                    #education h2 { fontSize: 2.25rem !important; }
+                }
+                @media (max-width: 768px) {
+                    #education h2 { fontSize: 1.85rem !important; }
+                    .tool-card { padding: 1.25rem 1.5rem !important; }
+                    .tool-card span { fontSize: 1rem !important; }
+                }
             `}</style>
         </section>
     );

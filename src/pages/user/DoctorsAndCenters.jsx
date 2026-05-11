@@ -225,6 +225,13 @@ const DoctorsAndCenters = () => {
                     border-color: ${theme.colors.primary} !important;
                     box-shadow: 0 0 0 4px ${theme.colors.primary}15 !important;
                 }
+                @media (max-width: 992px) {
+                    h1 { fontSize: 2rem !important; }
+                }
+                @media (max-width: 768px) {
+                    h1 { fontSize: 1.75rem !important; }
+                    .directory-card { padding: 1.5rem !important; }
+                }
             `}</style>
         </div>
     );

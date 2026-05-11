@@ -219,6 +219,14 @@ const Seminars = () => {
                     outline: none;
                     background: #fff !important;
                 }
+                @media (max-width: 992px) {
+                    #seminars { padding: 80px 0 !important; }
+                    #seminars h2 { fontSize: 2rem !important; }
+                }
+                @media (max-width: 768px) {
+                    .seminar-card > div { padding: 1.5rem !important; }
+                    .seminar-card h3 { fontSize: 1.25rem !important; }
+                }
             `}</style>
         </section>
     );

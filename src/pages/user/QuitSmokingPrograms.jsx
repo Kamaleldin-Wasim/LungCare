@@ -31,8 +31,9 @@ const QuitSmokingPrograms = () => {
             display: 'flex', 
             gap: '2rem', 
             marginBottom: '4rem', 
-            position: 'relative'
-        }}>
+            position: 'relative',
+            flexWrap: 'wrap'
+        }} className="journey-step">
             <div style={{ 
                 width: '48px', 
                 height: '48px', 
@@ -407,6 +408,14 @@ const QuitSmokingPrograms = () => {
                 .cta-btn:hover {
                     transform: scale(1.05);
                     box-shadow: 0 20px 40px rgba(15, 82, 186, 0.3) !important;
+                }
+                @media (max-width: 992px) {
+                    header h1 { fontSize: 2.5rem !important; }
+                    header p { fontSize: 1.1rem !important; }
+                }
+                @media (max-width: 768px) {
+                    header h1 { fontSize: 2rem !important; }
+                    .journey-step { gap: 1rem !important; }
                 }
             `}</style>
         </div>

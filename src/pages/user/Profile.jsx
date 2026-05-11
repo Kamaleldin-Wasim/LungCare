@@ -137,7 +137,7 @@ const Profile = () => {
             <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 1.5rem' }}>
                 
                 {/* Header Welcome */}
-                <div style={{ marginBottom: '3rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+                <div style={{ marginBottom: '3rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1.5rem' }} className="profile-header">
                     <div>
                         <h1 style={{ fontSize: '2.5rem', fontWeight: theme.typography.weights.extrabold, color: theme.colors.text, marginBottom: '0.5rem' }}>
                             Welcome back, {userData.fullName.split(' ')[0]}
@@ -397,6 +397,14 @@ const Profile = () => {
                 .swal-custom-popup {
                     border-radius: ${theme.radii['2xl']} !important;
                     font-family: ${theme.typography.fontFamily} !important;
+                }
+                @media (max-width: 992px) {
+                    .profile-header { flex-direction: column; alignItems: flex-start !important; }
+                    .profile-header h1 { fontSize: 2rem !important; }
+                }
+                @media (max-width: 768px) {
+                    .profile-header h1 { fontSize: 1.75rem !important; }
+                    .dashboard-card { padding: 1.5rem !important; }
                 }
             `}</style>
         </div>

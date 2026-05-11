@@ -230,6 +230,14 @@ const SmokingAwareness = () => {
                 article p {
                     margin-bottom: 1.5rem;
                 }
+                @media (max-width: 992px) {
+                    header h1 { fontSize: 2.5rem !important; }
+                    header p { fontSize: 1.1rem !important; }
+                }
+                @media (max-width: 768px) {
+                    header h1 { fontSize: 2rem !important; }
+                    section h2 { fontSize: 1.5rem !important; }
+                }
             `}</style>
         </div>
     );

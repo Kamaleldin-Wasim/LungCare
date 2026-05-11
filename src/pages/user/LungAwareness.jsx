@@ -221,6 +221,15 @@ const LungAwareness = () => {
                 article section h2 {
                     letter-spacing: -0.03em;
                 }
+                @media (max-width: 992px) {
+                    header h1 { fontSize: 2.5rem !important; }
+                    header p { fontSize: 1.1rem !important; }
+                }
+                @media (max-width: 768px) {
+                    header h1 { fontSize: 2rem !important; }
+                    section h2 { fontSize: 1.5rem !important; }
+                    .cta-btn { width: 100%; justify-content: center; }
+                }
             `}</style>
         </div>
     );

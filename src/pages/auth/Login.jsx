@@ -86,7 +86,7 @@ const Login = () => {
                 boxShadow: theme.shadows.premium,
                 padding: '3rem',
                 position: 'relative'
-            }}>
+            }} className="login-card">
 
                 {/* Back to Home */}
                 <button 
@@ -242,6 +242,9 @@ const Login = () => {
                 input:focus {
                     border-color: ${theme.colors.primary} !important;
                     box-shadow: 0 0 0 4px ${theme.colors.primary}15 !important;
+                }
+                @media (max-width: 480px) {
+                    .login-card { padding: 2rem !important; }
                 }
             `}</style>
         </div>

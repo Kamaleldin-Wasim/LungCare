@@ -115,6 +115,13 @@ const SuccessStories = () => {
                     transform: translateY(-8px);
                     border-color: ${theme.colors.secondary}50 !important;
                 }
+                @media (max-width: 992px) {
+                    #stories { padding: 80px 0 !important; }
+                    #stories h2 { fontSize: 2rem !important; }
+                }
+                @media (max-width: 768px) {
+                    .story-card { padding: 1.5rem !important; }
+                }
             `}</style>
         </section>
     );

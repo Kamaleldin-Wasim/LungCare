@@ -154,7 +154,7 @@ const SmokingCounter = () => {
             <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 2rem' }}>
                 
                 {/* Navigation & Header */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '3rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '3rem', flexWrap: 'wrap', gap: '1rem' }} className="counter-header">
                     <div>
                         <button 
                             onClick={() => navigate('/profile')}
@@ -240,7 +240,7 @@ const SmokingCounter = () => {
                                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', background: 'rgba(255,255,255,0.15)', padding: '0.5rem 1rem', borderRadius: theme.radii.full, width: 'fit-content', marginBottom: '2rem', fontSize: '0.8rem', fontWeight: 'bold' }}>
                                             <Activity size={16} /> RECOVERY LEVEL 1: ACUTE TRANSITION
                                         </div>
-                                        <div style={{ fontSize: '3.5rem', fontWeight: 'extrabold', marginBottom: '0.5rem', letterSpacing: '-0.03em' }}>
+                                        <div style={{ fontSize: '3.5rem', fontWeight: 'extrabold', marginBottom: '0.5rem', letterSpacing: '-0.03em' }} className="counter-timer">
                                             {timeLeft.days}d {timeLeft.hours}h {timeLeft.minutes}m
                                         </div>
                                         <div style={{ fontSize: '1.25rem', fontWeight: 'medium', opacity: 0.9, marginBottom: '2.5rem' }}>Smoke-free and regenerating.</div>
@@ -369,6 +369,14 @@ const SmokingCounter = () => {
                     border-color: ${theme.colors.primary} !important;
                     box-shadow: 0 0 0 4px ${theme.colors.primary}15 !important;
                     outline: none;
+                }
+                @media (max-width: 992px) {
+                    .counter-header { flex-direction: column; }
+                    .counter-timer { fontSize: 2.5rem !important; }
+                }
+                @media (max-width: 768px) {
+                    .counter-timer { fontSize: 2rem !important; }
+                    .metric-card { padding: 1.5rem !important; }
                 }
             `}</style>
         </div>

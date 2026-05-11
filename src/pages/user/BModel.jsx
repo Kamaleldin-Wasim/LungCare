@@ -71,8 +71,7 @@ const BModel = () => {
         <div style={{ background: theme.colors.background, minHeight: '100vh', padding: '120px 0 100px' }}>
             <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 2rem' }}>
                 
-                {/* 1. Introduction Section */}
-                <header style={{ marginBottom: '6rem' }}>
+                <header style={{ marginBottom: '6rem' }} className="bmodel-header">
                     <button 
                         onClick={() => navigate('/profile')}
                         style={{
@@ -93,9 +92,9 @@ const BModel = () => {
                     >
                         <ArrowLeft size={18} /> Return to Dashboard
                     </button>
-                    <div className="row align-items-center">
+                    <div className="row align-items-center g-4">
                         <div className="col-lg-7">
-                            <h1 style={{ fontSize: '3.5rem', fontWeight: theme.typography.weights.extrabold, color: theme.colors.text, lineHeight: 1.1, marginBottom: '1.5rem' }}>
+                            <h1 style={{ fontSize: '3.5rem', fontWeight: theme.typography.weights.extrabold, color: theme.colors.text, lineHeight: 1.1, marginBottom: '1.5rem' }} className="bmodel-title">
                                 Clinical Respiratory <br/><span style={{ color: theme.colors.primary }}>Analysis Module</span>
                             </h1>
                             <p style={{ fontSize: '1.25rem', color: theme.colors.textSecondary, lineHeight: 1.6, maxWidth: '600px' }}>
@@ -126,7 +125,7 @@ const BModel = () => {
                         boxShadow: theme.shadows.premium,
                         border: `1px solid ${theme.colors.border}50`,
                         overflow: 'hidden'
-                    }}>
+                    }} className="bmodel-viz-card">
                         <div className="row align-items-center g-5">
                             <div className="col-lg-6 text-center">
                                 {/* Anatomical Visualization UI */}
@@ -405,6 +404,17 @@ const BModel = () => {
                 </section>
 
             </div>
+            <style>{`
+                @media (max-width: 992px) {
+                    .bmodel-header { marginBottom: 3rem !important; }
+                    .bmodel-title { fontSize: 2.5rem !important; }
+                    .bmodel-viz-card { padding: 2rem !important; }
+                }
+                @media (max-width: 768px) {
+                    .bmodel-title { fontSize: 2rem !important; }
+                    .bmodel-viz-card h3 { fontSize: 1.4rem !important; }
+                }
+            `}</style>
         </div>
     );
 };

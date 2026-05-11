@@ -61,7 +61,7 @@ const Hero = () => {
                         }}>
                             Empowering patients with AI-driven diagnostic tools, behavioral habit tracking, and direct access to clinical specialists.
                         </p>
-                        <div style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap' }}>
+                        <div style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap' }} className="hero-btns">
                             <button 
                                 onClick={() => navigate(isLoggedIn ? '/profile' : '/signup')}
                                 style={{
@@ -116,7 +116,7 @@ const Hero = () => {
                         </div>
                         
                         {/* Trust Badges */}
-                        <div style={{ marginTop: '4rem', display: 'flex', alignItems: 'center', gap: '2.5rem', opacity: 0.6 }}>
+                        <div style={{ marginTop: '4rem', display: 'flex', alignItems: 'center', gap: '2.5rem', opacity: 0.6 }} className="hero-trust-badges">
                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 'bold', fontSize: '0.8rem' }}><ShieldCheck size={20} /> HIPAA COMPLIANT</div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 'bold', fontSize: '0.8rem' }}><Star size={20} /> 4.9/5 RATING</div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 'bold', fontSize: '0.8rem' }}><Users size={20} /> 10K+ USERS</div>
@@ -180,6 +180,20 @@ const Hero = () => {
                 .hero-secondary-btn:hover {
                     background: ${theme.colors.primary}08 !important;
                     border-color: ${theme.colors.primary}40 !important;
+                }
+                @media (max-width: 992px) {
+                    #hero { padding: 120px 0 60px !important; }
+                    #hero h1 { fontSize: 3.5rem !important; }
+                }
+                @media (max-width: 768px) {
+                    #hero h1 { fontSize: 2.75rem !important; }
+                    #hero p { fontSize: 1.1rem !important; }
+                    .hero-trust-badges { flex-wrap: wrap; gap: 1.5rem !important; }
+                }
+                @media (max-width: 480px) {
+                    #hero h1 { fontSize: 2.25rem !important; }
+                    .hero-btns { flex-direction: column; width: 100%; }
+                    .hero-btns button { width: 100%; justify-content: center; }
                 }
             `}</style>
         </section>
